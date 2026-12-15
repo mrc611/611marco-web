@@ -1,0 +1,10 @@
+services:
+  portfolio:
+    build: .
+    image: 611marco-web:latest
+    container_name: 611marco-web
+    restart: unless-stopped
+    # Bound to localhost only: the host reverse proxy (Caddy) fronts it
+    # on the public domain, so the container port is never exposed directly.
+    ports:
+      - "127.0.0.1:6115:80"

@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #f4f4f4;
+  --color-bone: #efeeec;
+  --color-ink: #000000;
+  --color-graphite: #201d1d;
+  --color-ash: #c5c5c5;
+  --color-flare: #ff6831;
+  --color-lime: #a7ff9c;
+  --color-signal: #fc0;
+
+  --ease-pk: cubic-bezier(0.625, 0.05, 0, 1);
+}
+
+@layer base {
+  /* Proportion system taken from the reference: the root unit grows with the
+     viewport so every rem-based measure keeps the same optical relationship. */
+  html {
+    font-size: clamp(14px, calc(100vw / 120), 21px);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-flare);
+    color: #000;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+}
+
+/* smooth-scroll runtime (lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- layout ---------- */
+:root {
+  --gut: clamp(16px, 2.3vw, 46px);
+}
+
+.gut {
+  padding-inline: var(--gut);
+}
+
+/* ---------- type ---------- */
+.label {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.62rem, 12px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.display {
+  font-size: clamp(56px, min(19vw, 26vh), 372px);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+}
+
+.copy {
+  font-size: clamp(14px, 0.95rem, 17px);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- material: film grain over everything ---------- */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -60%;
+  z-index: 90;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  animation: grain-shift 0.7s steps(6) infinite;
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-6%, 4%, 0);
+  }
+  40% {
+    transform: translate3d(4%, -6%, 0);
+  }
+  60% {
+    transform: translate3d(-3%, -3%, 0);
+  }
+  80% {
+    transform: translate3d(5%, 3%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after {
+    animation: none;
+  }
+}
+
+/* ---------- marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ---------- project index ---------- */
+.row-link {
+  transition: transform 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+}
+.project-row:hover .row-link {
+  transform: translateX(0.8rem);
+}
+
+.project-list:hover .project-row {
+  opacity: 0.3;
+}
+.project-list .project-row:hover {
+  opacity: 1;
+}
+.project-row {
+  transition: opacity 0.5s cubic-bezier(0.625, 0.05, 0, 1);
+}
+
+/* ---------- form ---------- */
+.field {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+  outline: none;
+  padding: 0.9rem 0;
+  width: 100%;
+  font-size: clamp(15px, 1rem, 18px);
+  font-family: var(--font-mono);
+}
+.field::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+.field:focus {
+  border-bottom-color: #000;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.625, 0.05, 0, 1) both;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
