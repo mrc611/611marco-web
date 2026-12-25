@@ -1,12 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../lib/gsap";
 import { PROJECTS } from "../arena-data";
-import prime from "../../public/images/work-prime.jpg";
-import tract from "../../public/images/work-tract.jpg";
-import forma from "../../public/images/work-forma.jpg";
 import "./project-scene.css";
-
-const IMAGES = [prime, tract, forma];
 
 export default function ProjectScene() {
   const root = useRef<HTMLDivElement>(null);
@@ -48,20 +43,25 @@ export default function ProjectScene() {
   return <div ref={root} className="project-scene">
     {PROJECTS.map((project, index) => <article className="project-scene__panel" key={project.id}>
       <div className="project-scene__copy">
-        <span className="label" data-project-copy>{project.type}</span>
+        <span className="label project-scene__index" data-project-copy>611 / SELECTED WORK · 0{index + 1} · {project.year}</span>
         <h3 data-project-copy>{project.title}</h3>
+        <span className="label project-scene__role" data-project-copy>{project.type}</span>
         <p data-project-copy>{project.tagline}</p>
+        <div className="project-scene__facts" data-project-copy>
+          {project.highlights.map(item => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}
+        </div>
         <a href={"#case-" + project.id} data-project-copy onClick={() => {
           const details = document.getElementById("case-" + project.id) as HTMLDetailsElement;
           if (details) details.open = true;
-        }}>Открыть кейс ↗</a>
+        }}>Смотреть разбор ↘</a>
       </div>
-      <div className="project-scene__image" role="img" aria-label={project.title}>
+      <a className="project-scene__image" href={project.url} target="_blank" rel="noreferrer" aria-label={`Открыть ${project.domain}`}>
         {[0, 1, 2, 3].map(strip => <div className="project-scene__strip" key={strip} style={{
-          backgroundImage: `url(${IMAGES[index]})`,
+          backgroundImage: `url(${project.image})`,
           clipPath: `inset(0 ${75-strip*25}% 0 ${strip*25}%)`,
         }} />)}
-      </div>
+        <span className="project-scene__visit label">{project.domain} ↗</span>
+      </a>
     </article>)}
   </div>;
 }

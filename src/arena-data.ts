@@ -1,86 +1,94 @@
 export type Project = {
   id: string;
-  code: string;
   title: string;
   type: string;
   year: string;
-  status: string;
-  clearance: string;
+  url: string;
+  domain: string;
+  role: string;
   image: string;
+  imageAlt: string;
   tagline: string;
-  challenge: string;
-  solution: string;
   stack: string[];
-  metrics: { value: number; suffix: string; label: string; decimals?: number }[];
-  quote: string;
+  highlights: { value: string; label: string }[];
+  facts: string[];
 };
 
 export const PROJECTS: Project[] = [
   {
     id: "prime",
-    code: "611—01",
     title: "Прайм Станки",
-    type: "Бренд / Web / 3D / CRM",
-    year: "2025",
-    status: "sealed",
-    clearance: "Уровень 02",
-    image: "/images/work-prime.jpg",
-    tagline: "Завод, который начал говорить на языке денег",
-    challenge:
-      "Промышленный гигант с нулевым digital-присутствием. Клиенты не понимали масштаб, дилеры теряли заявки, сайт 2012 года убивал доверие.",
-    solution:
-      "Пересобрали бренд с нуля: айдентика, 3D-каталог станков в реальном времени, сайт-конфигуратор и CRM, где каждая заявка падает в воронку за 40 секунд.",
-    stack: ["Айдентика", "3D WebGL", "E-commerce ядро", "Bitrix CRM", "Саунд-лого"],
-    metrics: [
-      { value: 4.2, suffix: "×", label: "рост квалифицированных заявок", decimals: 1 },
-      { value: 38, suffix: " сек", label: "от клика до заявки в CRM" },
-      { value: 61, suffix: "%", label: "дилеров перешли на новый каталог" },
+    type: "Айдентика · Сайт · 3D · CRM",
+    year: "2026",
+    url: "https://primestanki.ru/",
+    domain: "primestanki.ru",
+    role: "Бренд и цифровая система продаж",
+    image: "/images/case-prime.jpg",
+    imageAlt: "Скриншот сайта Прайм Станки с 3D-шоурумом металлообрабатывающего станка",
+    tagline: "Бренд, сайт с 3D-шоурумом и каталогом на 109 серий, плюс собственная CRM для продаж оборудования.",
+    stack: ["React 19", "Three.js", "Go", "PostgreSQL", "Nginx"],
+    highlights: [
+      { value: "109", label: "серий оборудования в каталоге" },
+      { value: "17,6 → ~1 МБ", label: "вес 3D-модели после оптимизации" },
+      { value: "5 000", label: "строк в импорте CRM" },
     ],
-    quote: "611 упаковали завод как IT-продукт. Дилеры наконец перестали извиняться за сайт.",
+    facts: [
+      "Айдентика и дизайн-система: логотип, токены, светлая и тёмная темы",
+      "3D-шоурум станка: USDZ и Three.js",
+      "Своя CRM на Go и PostgreSQL: роли, журнал действий и резервные копии",
+      "Импорт XLSX и CSV до 5 000 строк с проверкой ИНН, телефонов и дублей",
+      "Каталог подготовлен для SEO: sitemap, canonical, JSON-LD, Open Graph и 301",
+    ],
   },
   {
     id: "tract",
-    code: "611—02",
     title: "Tract",
-    type: "Product / P2P-мессенджер",
-    year: "2025",
-    status: "sealed",
-    clearance: "Уровень 03",
-    image: "/images/work-tract.jpg",
-    tagline: "Мессенджер, у которого нет сервера. И нет компромиссов",
-    challenge:
-      "Создать P2P-мессенджер с нулевым следом: без серверов, без метаданных, но с UX уровня Telegram. Задача на грани криптографии и дизайна.",
-    solution:
-      "Спроектировали протокол-обёртку, дизайн-систему под шифрование и онбординг, который объясняет P2P за 20 секунд. Плюс бренд «тихой силы» и звуковой язык уведомлений.",
-    stack: ["Протокол", "iOS / Android", "Дизайн-система", "Бренд", "Sound UI"],
-    metrics: [
-      { value: 0, suffix: "", label: "байт на сервере — всё P2P" },
-      { value: 92, suffix: "%", label: "онбординг до первого чата" },
-      { value: 4.9, suffix: "★", label: "рейтинг закрытой беты", decimals: 1 },
+    type: "Мессенджер · P2P · Криптография · Web",
+    year: "2026",
+    url: "https://tract.611.su/",
+    domain: "tract.611.su",
+    role: "Продукт и защищённые коммуникации",
+    image: "/images/case-tract.jpg",
+    imageAlt: "Скриншот экрана входа в мессенджер Tract",
+    tagline: "Мессенджер без обязательного сервера: mesh и DHT, Tor, сквозное шифрование и звонки WebRTC.",
+    stack: ["Next.js", "SwiftUI", "Go", "WebRTC", "X25519", "AES-256-GCM"],
+    highlights: [
+      { value: "5", label: "транспортов связи" },
+      { value: "611/1", label: "протокол секретных чатов" },
+      { value: "BB84", label: "проверка целостности звонка" },
     ],
-    quote: "Это первый приватный продукт, которым реально приятно пользоваться каждый день.",
+    facts: [
+      "Mesh по Wi-Fi и Bluetooth, BitTorrent Mainline DHT и Kademlia",
+      "Сквозное шифрование: Curve25519, HKDF-SHA-256 и AES-256-GCM",
+      "Протокол 611/1 для секретных чатов с TTL 5 минут",
+      "Звонки WebRTC/Opus, TURN и проверка QBER в церемонии BB84",
+      "Веб-версия, PWA, iOS-клиент и desktop-клиент",
+    ],
   },
   {
     id: "forma",
-    code: "611—03",
     title: "Forma",
-    type: "Product / Расчётное ядро",
+    type: "Продукт · Расчётное ядро · AI · PDF",
     year: "2026",
-    status: "sealed",
-    clearance: "Уровень 02",
-    image: "/images/work-forma.jpg",
-    tagline: "Калькулятор, который считает деньги, а не цифры",
-    challenge:
-      "B2B-сервис с гениальным движком расчёта и интерфейсом, который его хоронил. Отвал 78% на шаге сметы. Клиенты уходили к конкурентам с калькулятором попроще.",
-    solution:
-      "Перепроектировали расчётное ядро в продуктовый сценарий: живая смета, сценарное моделирование «что если» и встраиваемый виджет для партнёров. Плюс консалтинг воронки.",
-    stack: ["Продукт", "Расчётное ядро", "Виджет API", "Аудит воронки"],
-    metrics: [
-      { value: 78, suffix: "% → 21%", label: "отвал на смете после редизайна" },
-      { value: 3.1, suffix: "×", label: "рост среднего чека", decimals: 1 },
-      { value: 14, suffix: " дней", label: "от аудита до релиза MVP" },
+    url: "https://forma.611.su/",
+    domain: "forma.611.su",
+    role: "Продукт, вычислительное ядро и личный кабинет",
+    image: "/images/case-forma.jpg",
+    imageAlt: "Скриншот лендинга Forma с заголовком о персональном портрете",
+    tagline: "Единый портрет: нумерология, натальная карта и Human Design. Детерминированное ядро, PDF, кабинет и AI-разбор.",
+    stack: ["Python", "FastAPI", "Skyfield", "React", "SQLite", "ReportLab"],
+    highlights: [
+      { value: "139 мс", label: "расчёт карты на DE440s" },
+      { value: "190", label: "блоков контента в ядре" },
+      { value: "9–13", label: "страниц в PDF-портрете" },
     ],
-    quote: "Они нашли дыру, о которой мы не подозревали три года. Окупилось в первую неделю.",
+    facts: [
+      "Нумерология, натальная карта и Human Design собраны в одном портрете",
+      "Локальные эфемериды JPL DE440s: расчёт без внешних сервисов",
+      "Детерминированное ядро: одинаковый вход даёт одинаковый результат",
+      "Экспорт PDF на 9–13 страниц с кириллическими шрифтами",
+      "Личный кабинет, PWA и AI-разбор",
+    ],
   },
 ];
 

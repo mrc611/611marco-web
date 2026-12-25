@@ -3,13 +3,8 @@ import type { FormEvent } from "react";
 import { gsap, ScrollTrigger } from "../lib/gsap";
 import { PROJECTS, VULNERABILITIES, AUDIT_STEPS, QUIZ } from "../arena-data";
 import { SERVICES } from "../arena-services";
-import prime from "../../public/images/work-prime.jpg";
-import tract from "../../public/images/work-tract.jpg";
-import forma from "../../public/images/work-forma.jpg";
 import "./remaining-sections.css";
 import ProjectScene from "./ProjectScene";
-
-const IMAGES = { prime, tract, forma };
 
 function Scanner() {
   const [answers, setAnswers] = useState<number[]>([]);
@@ -113,9 +108,24 @@ export default function RemainingSections() {
     <section id="work" className="studio-work gut section-space">
       <header className="section-intro" data-reveal><h2>Запечатанные<br /><span>кейсы</span></h2></header>
       <ProjectScene />
-      {PROJECTS.map(project => <details id={"case-" + project.id} className="project-case" key={project.id} onToggle={() => ScrollTrigger.refresh()}>
-        <summary><img src={IMAGES[project.id as keyof typeof IMAGES]} alt={project.title} loading="lazy" /><div><span className="label">{project.type}</span><h3>{project.title}</h3><p>{project.tagline}</p></div><span className="case-toggle" aria-hidden="true">+</span></summary>
-        <div className="case-body"><div><h4>Задача</h4><p>{project.challenge}</p></div><div><h4>Решение</h4><p>{project.solution}</p></div><ul className="case-metrics">{project.metrics.map(metric => <li key={metric.label}><strong>{metric.value}{metric.suffix}</strong><span>{metric.label}</span></li>)}</ul><blockquote>«{project.quote}»</blockquote></div>
+      {PROJECTS.map((project, index) => <details id={"case-" + project.id} className="project-case" key={project.id} onToggle={() => ScrollTrigger.refresh()}>
+        <summary>
+          <span className="project-case__number label">Кейс · 0{index + 1} / {project.year}</span>
+          <div className="project-case__heading"><span className="label">{project.type}</span><h3>{project.title}</h3><p>{project.tagline}</p></div>
+          <span className="case-toggle" aria-hidden="true">+</span>
+        </summary>
+        <div className="case-body">
+          <a className="project-case__visual" href={project.url} target="_blank" rel="noreferrer" aria-label={`Открыть ${project.domain}`}>
+            <img src={project.image} alt={project.imageAlt} loading="lazy" />
+            <span className="project-case__visit label">Открыть продукт ↗</span>
+          </a>
+          <div className="project-case__content">
+            <div className="case-metrics">{project.highlights.map(item => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div>
+            <h4>Что сделано</h4>
+            <ul className="project-case__facts">{project.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
+            <div className="project-case__bottom"><p className="label">{project.stack.join(" · ")}</p><a className="label" href={project.url} target="_blank" rel="noreferrer">{project.domain} ↗</a></div>
+          </div>
+        </div>
       </details>)}
     </section>
     <footer id="contact" className="studio-contact gut section-space">
