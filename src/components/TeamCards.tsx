@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import type { PointerEvent } from "react";
-import mark from "../assets/team-mark-editorial.png";
+import mark from "../assets/team-mark-studio.png";
 import vitaly from "../assets/team-vitaly-editorial.png";
 import "./team-cards.css";
 
@@ -59,6 +59,14 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
     let accumulator = 0;
     const step = 1 / 120;
     const nodes = Array.from({ length: 11 }, (_, i) => ({ x: 0, y: i * 22, px: 0, py: i * 22 }));
+    const side = serial.endsWith("1") ? 1 : -1;
+    let origin = 0;
+    const resize = new ResizeObserver(([entry]) => {
+      origin = side * entry.contentRect.width / 2;
+      wake();
+    });
+    resize.observe(anchor.current!);
+    let yaw = 0, spin = 0;
     let angle = 0;
     let angularVelocity = 0;
     let visible = false;
@@ -105,6 +113,9 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
         s.y += s.vy * step;
         angularVelocity += (-30 * (angle + Math.atan2(s.x, Math.max(70, s.y))) - 2.6 * angularVelocity - Math.max(-3200, Math.min(3200, ax)) * .003) * step;
         angle += angularVelocity * step;
+        const targetYaw = reduced.matches ? 0 : side * 9 + lx * 32 + Math.max(-38, Math.min(38, s.vx * .06 + s.x * .1));
+        spin += ((targetYaw - yaw) * 105 - spin * 12) * step;
+        yaw += spin * step;
         // Verlet rope particles carry the wave between fixed anchor and weighted badge.
         for (let i = 1; i < nodes.length - 1; i++) {
           const node = nodes[i];
@@ -138,13 +149,29 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
         }
         accumulator -= step;
       }
-      if (card.current) card.current.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${angle}rad) perspective(850px) rotateY(${lx * 14}deg) rotateX(${-ly * 9}deg)`;
+      if (card.current) card.current.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${angle}rad) perspective(850px) rotateY(${yaw}deg) rotateX(${-ly * 14}deg)`;
       badge.style.setProperty("--light-x", (50 + lx * 47).toFixed(1) + "%");
       badge.style.setProperty("--light-y", (50 + ly * 47).toFixed(1) + "%");
-      card.current?.style.setProperty("--shine", Math.max(-85, Math.min(85, lx * 44 + angle * 95 + s.x * .45 + s.vx * .025)).toFixed(1) + "%");
-      const path = nodes.reduce((d, node, i) => i === 0 ? "M0,0" : `${d} Q${nodes[i - 1].x},${nodes[i - 1].y} ${(nodes[i - 1].x + node.x) / 2},${(nodes[i - 1].y + node.y) / 2}`, "") + ` L${s.x},${s.y}`;
-      paths.forEach((element) => element.setAttribute("d", path));
-      const quiet = Math.abs(tx - lx) + Math.abs(ty - ly) < .002 && !s.dragging && Math.abs(s.x) + Math.abs(s.y - 220) +
+      card.current?.style.setProperty("--shine", Math.max(-85, Math.min(85, yaw * 1.5 + angle * 95 + s.x * .45 + s.vx * .025)).toFixed(1) + "%");
+      // Project the moving rope onto two straps sharing a concealed top anchor.
+      for (const branch of [-1, 1]) {
+        let d = `M${origin},0`;
+        let px = origin, py = 0;
+        for (let i = 1; i < nodes.length; i++) {
+          const t = i / (nodes.length - 1);
+          const spread = Math.min(42, Math.abs(origin) * .24) * Math.sin(Math.PI * t);
+          const x = nodes[i].x + origin * (1 - t) + branch * spread * Math.cos(yaw * Math.PI / 180);
+          const y = nodes[i].y;
+          d += ` Q${px},${py} ${(px+x)/2},${(py+y)/2}`;
+          px = x;
+          py = y;
+        }
+        d += ` L${s.x},${s.y}`;
+        const index = branch === -1 ? 0 : 2;
+        paths[index].setAttribute("d", d);
+        paths[index + 1].setAttribute("d", d);
+      }
+      const quiet = Math.abs(spin) < .15 && Math.abs(tx - lx) + Math.abs(ty - ly) < .002 && !s.dragging && Math.abs(s.x) + Math.abs(s.y - 220) +
         Math.abs(s.vx) + Math.abs(s.vy) + 100 * Math.abs(angularVelocity) < .3;
       resting = quiet ? resting + 1 : 0;
       if (resting < 12) frame = requestAnimationFrame(tick);
@@ -155,8 +182,8 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
       badge.removeEventListener("pointermove", aim);
       badge.removeEventListener("pointerleave", neutral);
       badge.removeEventListener("lostpointercapture", neutral);
-      cancelAnimationFrame(frame); observer.disconnect(); badge.removeEventListener("pointerdown", wake); window.removeEventListener("blur", release); };
-  }, [name]);
+      cancelAnimationFrame(frame); resize.disconnect(); observer.disconnect(); badge.removeEventListener("pointerdown", wake); window.removeEventListener("blur", release); };
+  }, [name, serial]);
 
   const move = (event: PointerEvent<HTMLDivElement>) => {
     const s = state.current;
@@ -176,11 +203,13 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
           </pattern>
         </defs>
         <g ref={cord}>
+          {[0, 1].map(i => <g key={i} opacity={i ? 1 : .78}>
           <path className="team-cord__edge" d="M0,0 L0,220" />
           <path className="team-cord__weave" d="M0,0 L0,220" stroke={`url(#${textureId})`} />
+          </g>)}
         </g>
       </svg>
-      <span className="team-anchor__mount" aria-hidden="true" />
+
       <div ref={card} className="team-card" role="group" aria-label={name}
         onPointerDown={(event) => {
           if (event.pointerType === "mouse" && event.button !== 0) return;
