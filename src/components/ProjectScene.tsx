@@ -1,39 +1,77 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "../lib/gsap";
-import { PROJECTS } from "../arena-data";
+import { PROJECTS, type Project } from "../arena-data";
+import prime from "../assets/prime-logo.svg";
+import tract from "../assets/tract-logo.svg";
+import forma from "../assets/forma-mark.png";
 import "./project-scene.css";
+
+function MachinedPart() {
+  return <svg className="folder-design" viewBox="0 0 400 233" fill="none">
+    <g transform="translate(335 101) rotate(-16) skewY(-12)" stroke="currentColor">
+      {Array.from({ length: 14 }, (_, i) => (
+        <path key={i} transform={`translate(${-i * 3} ${i * 4})`}
+          d="M-95 -6 -49 -86 H49 L95 -6 49 74 H-49 Z" strokeWidth={i ? .9 : 2} />
+      ))}
+      <circle cx="0" cy="-6" r="54" strokeWidth="1.3" />
+      <circle cx="0" cy="-6" r="42" strokeDasharray="3 3" />
+      <path d="M-135 -6H110 M0 -126V105" strokeDasharray="10 3 2 3" />
+    </g>
+    <path d="M0 132H400" stroke="currentColor" strokeWidth=".5" opacity=".55" />
+    <path d="M0 128H169L161 136H0Z" fill="#db4024" />
+    <path d="M174 128h4l-8 8h-4zm9 0h4l-8 8h-4zm9 0h4l-8 8h-4z" fill="#db4024" />
+  </svg>;
+}
+
+function Mesh() {
+  return <svg className="folder-design" viewBox="0 0 400 233" fill="none">
+    {Array.from({ length: 41 }, (_, i) => (
+      <path key={i} stroke="currentColor" opacity={.25 + i * .014}
+        d={`M${-30+i*6} 255 C${200+i*3} ${107+i*3},${145+i*4} ${i*7},435 ${-26+i*4}`} />
+    ))}
+    {[[194,172],[257,104],[324,69],[365,115],[293,152]].map(([x,y],i) =>
+      <g key={x} transform={`translate(${x} ${y})`} fill="currentColor">
+        <circle r={i%2 ? 10 : 6} fill="#112927" stroke="currentColor" />
+        <circle r={i%2 ? 4 : 2} />
+      </g>)}
+  </svg>;
+}
+
+function Orbits() {
+  return <svg className="folder-design" viewBox="0 0 400 233" fill="none">
+    <g transform="translate(345 136)">
+      <circle cy="-12" r="69" fill="#f5661f" />
+      <g stroke="currentColor" strokeWidth="1.15">
+        {Array.from({ length: 13 }, (_, i) =>
+          <ellipse key={i} rx="147" ry="65" transform={`rotate(${i * 13.85})`} />)}
+        <circle r="161" strokeDasharray="1 5" strokeWidth="6" />
+      </g>
+      <path fill="#fff6db" d="M0 -52Q2 -4 48 0Q2 2 0 52Q-2 2 -48 0Q-2 -4 0 -52Z" />
+    </g>
+  </svg>;
+}
+
+function Cover({ id }: { id: string }) {
+  return <span className="folder-cover">
+    {id === "prime" ? <MachinedPart /> : id === "tract" ? <Mesh /> : <Orbits />}
+    <span className="folder-brand">
+      <img src={id === "prime" ? prime : id === "tract" ? tract : forma} alt="" />
+      {id === "forma" && "Forma"}
+    </span>
+    <span className="folder-imprint">611®</span>
+  </span>;
+}
 
 export default function ProjectScene() {
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
-    media.add("(min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)", () => {
-      const panels = [...root.current!.querySelectorAll<HTMLElement>(".project-scene__panel")];
-      gsap.set(panels.slice(1), { autoAlpha: 0 });
-      const timeline = gsap.timeline({
-        defaults: { ease: "power2.inOut" },
-        scrollTrigger: { trigger: root.current, start: "top top", end: "+=195%", pin: true, scrub: true, invalidateOnRefresh: true },
-      });
-      panels.forEach((panel, index) => {
-        const start = index * 1.35;
-        timeline.addLabel("project-" + index, start);
-        if (index > 0) timeline.set(panel, { autoAlpha: 1 }, start);
-        if (index) timeline.fromTo(panel.querySelectorAll(".project-scene__strip"),
-          { xPercent: i => i % 2 ? 110 : -110, rotationY: i => i % 2 ? 28 : -28, scale: 1.15 },
-          { xPercent: 0, rotationY: 0, scale: 1, duration: .8, stagger: .09 }, start);
-        if (index) timeline.fromTo(panel.querySelectorAll("[data-project-copy]"),
-          { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, stagger: .08 }, start + .25);
-        timeline.to(panel.querySelector(".project-scene__image"), { scale: 1.015, rotation: -.25, duration: 1.1, ease: "none" }, start + (index ? .4 : 0));
-        if (index < panels.length - 1) {
-          timeline.to(panel, { autoAlpha: 0, scale: .9, rotationX: 7, yPercent: -8, duration: .55 }, start + 1.24);
-        }
-      });
-    }, root);
-    media.add("(max-width: 899px), (max-height: 699px) and (prefers-reduced-motion: no-preference)", () => {
-      root.current!.querySelectorAll(".project-scene__panel").forEach(panel => {
-        gsap.from(panel.querySelector(".project-scene__image"), {
-          y: 40, scale: .92, rotation: 2, duration: 1, ease: "expo.out",
-          scrollTrigger: { trigger: panel, start: "top 90%", once: true },
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      root.current!.querySelectorAll<HTMLElement>(".case-folder").forEach((el, index) => {
+        const angle = (index - 1) * 6;
+        gsap.from(el.querySelector(".folder-stage"), {
+          yPercent: 24, rotation: angle, scale: .88, ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 98%", end: "top 56%", scrub: true },
         });
       });
     }, root);
@@ -41,24 +79,47 @@ export default function ProjectScene() {
   }, []);
 
   return <div ref={root} className="project-scene">
-    {PROJECTS.map((project, index) => <article className="project-scene__panel" key={project.id}>
-      <div className="project-scene__copy">
-        <span className="label project-scene__index" data-project-copy>611 / SELECTED WORK · 0{index + 1} · {project.year}</span>
-        <h3 data-project-copy>{project.title}</h3>
-        <span className="label project-scene__role" data-project-copy>{project.type}</span>
-        <p data-project-copy>{project.tagline}</p>
-        <div className="project-scene__facts" data-project-copy>
-          {project.highlights.map(item => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}
-        </div>
-        <a data-route href={"/work/" + project.id} data-project-copy>Смотреть разбор ↗</a>
-      </div>
-      <a data-route className="project-scene__image" href={"/work/" + project.id} aria-label={`Кейс ${project.title}`}>
-        {[0, 1, 2, 3].map(strip => <div className="project-scene__strip" key={strip} style={{
-          backgroundImage: `url(${project.image})`,
-          clipPath: `inset(0 ${75-strip*25}% 0 ${strip*25}%)`,
-        }} />)}
-        <span className="project-scene__visit label">Открыть кейс ↗</span>
-      </a>
-    </article>)}
+    {PROJECTS.map((project, index) => <CaseFolder key={project.id} project={project} index={index} />)}
   </div>;
+}
+
+function CaseFolder({ project, index }: { project: Project; index: number }) {
+  const [open, setOpen] = useState(false);
+  const linkId = "folder-" + project.id;
+  return (
+    <article className="case-folder" data-case={project.id} data-open={open}>
+      <div className="folder-stage" aria-hidden="true">
+        <div className="folder-model">
+          <span className="folder-back">
+            <span className="folder-tab mono"><span>611—0{index + 1}</span></span>
+          </span>
+          <span className="folder-sheet" />
+          <span className="folder-proof">
+            <img src={project.image} width="1200" height="750" alt="" loading="lazy" />
+          </span>
+          <Cover id={project.id} />
+        </div>
+      </div>
+      <h3 className="folder-heading">
+        <button type="button" aria-expanded={open} aria-controls={linkId} onClick={() => setOpen(!open)}>
+          {project.title}<span aria-hidden="true" />
+        </button>
+      </h3>
+      <a data-route id={linkId} href={"/work/" + project.id} className="folder-link"
+        aria-label={`Открыть кейс «${project.title}»`} aria-hidden={!open} tabIndex={open ? 0 : -1}>
+        <span>Открыть кейс ↗</span>
+      </a>
+      <div className="folder-meta">
+        <span className="folder-code">{project.code}</span>
+        <span>{project.type}</span>
+        <span className="folder-status">
+          <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+            <rect x="1.5" y="7" width="11" height="8" rx="1.7" />
+            <path d={open ? "M3.5 7V5a3.5 3.5 0 017 0" : "M3.5 7V5a3.5 3.5 0 017 0V7"} />
+          </svg>
+          {open ? "Открыт" : "Закрыт"}
+        </span>
+      </div>
+    </article>
+  );
 }

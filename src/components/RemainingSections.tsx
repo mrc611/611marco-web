@@ -126,12 +126,15 @@ export default function RemainingSections() {
       <div className="audit-followup"><h3>Повторный рентген — бесплатно</h3><p>Мы отвечаем за результат цифрами, а не презентациями. Не выросло — дорабатываем за свой счёт.</p><a href="#contact">Зафиксировать слот ↗</a></div>
     </section>
     <section id="work" className="studio-work gut section-space">
-      <header className="section-intro" data-reveal><h2>Запечатанные<br /><span>кейсы</span></h2></header>
+      <header className="section-intro" data-reveal>
+        <h2>Кейсы</h2>
+        <p>Мы не выкладываем работы пачками. Каждый кейс — под NDA-культурой: видите код, тип и статус. Полное вскрытие — только по клику. Так мы защищаем клиентов. И разжигаем ваше любопытство. Есть возможность занять слот в календаре — напишите.</p>
+      </header>
       <ProjectScene />
     </section>
     <footer id="contact" className="studio-contact gut section-space">
       <div className="studio-results" data-reveal>
-        {[["48+", "проектов shipped"], ["7", "лет вскрываем рынки"], ["3.2×", "средний рост метрик"], ["12", "отраслей — от заводов до P2P"]].map(([value, label]) => <p key={label}><strong>{value}</strong><span>{label}</span></p>)}
+        {[["48+", "проектов shipped"], ["7", "лет работы студии"], ["3.2×", "средний рост метрик"], ["12", "отраслей — от заводов до P2P"]].map(([value, label]) => <p key={label}><strong>{value}</strong><span>{label}</span></p>)}
       </div>
       <blockquote className="studio-testimonial" data-reveal><p>«611 — единственные, кто пришёл не с мудбордом, а с калькулятором. Сначала показали, где мы теряем деньги. Потом всё починили.»</p><cite>— CEO, промышленный холдинг · NDA</cite></blockquote>
       <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
@@ -141,12 +144,12 @@ export default function RemainingSections() {
           <feGaussianBlur stdDeviation="0" />
         </filter></defs>
       </svg>
-      <h2>Вскроем<span>?</span></h2>
+      <h2>Обсудим<span>?</span></h2>
       <div className="contact-layout">
         <div className="studio-contacts"><a href="mailto:hello@611.su">hello@611.su ↗</a><a href="https://t.me/studio611" target="_blank" rel="noreferrer">@studio611 ↗</a></div>
         <Brief />
       </div>
-      <div className="studio-colophon"><span>611®</span><a href="#top">Наверх ↑</a></div>
+      <div className="studio-colophon"><span>© 2019–2027 · 611® studio.</span><a href="#top">Наверх ↑</a></div>
     </footer>
   </div>;
 }

@@ -1,5 +1,6 @@
 export type Project = {
   id: string;
+  code: string;
   title: string;
   type: string;
   year: string;
@@ -17,6 +18,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "prime",
+    code: "P—PRIME",
     title: "Прайм Станки",
     type: "Айдентика · Сайт · 3D · CRM",
     year: "2026",
@@ -42,6 +44,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "tract",
+    code: "P—TRACT",
     title: "Tract",
     type: "Мессенджер · P2P · Криптография · Web",
     year: "2026",
@@ -67,6 +70,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "forma",
+    code: "P—FORMA",
     title: "Forma",
     type: "Продукт · Расчётное ядро · AI · PDF",
     year: "2026",
@@ -107,7 +111,7 @@ export const VULNERABILITIES = [
     code: "V—GHOST",
     title: "Позиционирование-призрак",
     tag: "бренд / смысл",
-    desc: "Вас нельзя пересказать за 10 секунд — вас нет. Вскрываем размытые смыслы и собираем оффер, который бьёт в нерв.",
+    desc: "Вас нельзя пересказать за 10 секунд — вас нет. Уточняем, чем вы отличаетесь, и собираем оффер, который бьёт в нерв.",
     symptoms: ["«Мы как все, только лучше»", "Побеждает тот, кто дешевле", "Сайт не продаёт без звонка"],
     severity: 74,
   },
@@ -140,7 +144,7 @@ export const AUDIT_STEPS = [
   },
   {
     n: "02",
-    title: "Вскрытие",
+    title: "Разбор",
     time: "1 день",
     desc: "Презентация уязвимостей без сахара: что течёт, сколько стоит каждый месяц простоя, что чинить первым.",
   },
