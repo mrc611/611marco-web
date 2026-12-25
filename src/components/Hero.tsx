@@ -46,7 +46,7 @@ export default function Hero({ started }: { started: boolean }) {
           <div className="studio-hero__brief">
             <p data-hero-sub>Мы проектируем бренды, сайты и продукты. А перед этим — вскрываем бизнес: воронку, позиционирование, экономику. Никакой магии. Только рентген и инженерия.</p>
             <div className="studio-hero__links" data-hero-sub>
-              <a href="#contact">Запустить рентген</a>
+              <a href="#audit">Запустить рентген</a>
               <a href="#work">Запечатанные кейсы →</a>
             </div>
           </div>

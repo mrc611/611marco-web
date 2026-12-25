@@ -3,11 +3,7 @@ import Preloader from "./components/Preloader";
 import Hero from "./components/Hero";
 import Manifesto from "./components/Manifesto";
 import TeamCards from "./components/TeamCards";
-import Projects from "./components/Projects";
-import Marquee from "./components/Marquee";
-import Studio from "./components/Studio";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import RemainingSections from "./components/RemainingSections";
 import { ScrollTrigger, initSmoothScroll } from "./lib/gsap";
 
 export default function App() {
@@ -42,13 +38,9 @@ export default function App() {
         <Hero started={ready} />
         <Manifesto />
         <TeamCards />
-        <Projects />
-        <Marquee />
-        <Studio />
-        <Contact />
+        <RemainingSections />
       </main>
 
-      <Footer />
     </div>
   );
 }
