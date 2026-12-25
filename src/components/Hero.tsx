@@ -14,7 +14,6 @@ export default function Hero({ started }: { started: boolean }) {
       const digits = hero.querySelectorAll(".hero-digit");
       gsap.set(digits, { yPercent: 110, rotate: 4 });
       gsap.timeline({ defaults: { ease: "expo.out" } })
-        .fromTo(".studio-hero__mast", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.9 }, 0)
         .to(digits, { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.09 }, 0.1)
         .fromTo("[data-hero-sub]", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.55);
 
@@ -32,10 +31,6 @@ export default function Hero({ started }: { started: boolean }) {
 
   return (
     <section ref={root} id="top" data-header-theme="dark" className="studio-hero gut" aria-labelledby="hero-title">
-      <div className="studio-hero__mast">
-        <p className="label">независимая студия — est. 2019</p>
-        <p className="label">web · product · brand · sound · audit</p>
-      </div>
       <div className="studio-hero__body">
         <div className="studio-hero__mark" role="img" aria-label="611">
           <div className="studio-hero__number" aria-hidden="true">
