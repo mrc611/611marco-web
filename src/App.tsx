@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Preloader from "./components/Preloader";
 import Hero from "./components/Hero";
 import Manifesto from "./components/Manifesto";
+import TeamCards from "./components/TeamCards";
 import Projects from "./components/Projects";
 import Marquee from "./components/Marquee";
 import Studio from "./components/Studio";
@@ -40,6 +41,7 @@ export default function App() {
       <main>
         <Hero started={ready} />
         <Manifesto />
+        <TeamCards />
         <Projects />
         <Marquee />
         <Studio />

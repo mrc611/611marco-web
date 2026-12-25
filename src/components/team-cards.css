@@ -1,0 +1,11 @@
+.team-section { background: #090a0c; color: #efeee8; padding-block: 40px 60px; overflow: hidden; }
+.team-hangers { display: grid; grid-template-columns: 1fr 1fr; max-width: 860px; margin: auto; }
+.team-anchor { position: relative; height: 650px; border-top: 1px solid #b7fff944; }
+.team-cord { position: absolute; left: 50%; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.team-cord line { stroke: #b7fff9; stroke-width: 3; }
+.team-card { position: absolute; left: 50%; top: 0; width: clamp(130px, 21vw, 235px); margin-left: clamp(-117.5px, -10.5vw, -65px); transform-origin: 50% 0; padding: 12px; border-radius: 8px; background: #eae9e3; color: #171b1b; box-shadow: 0 20px 45px #0006; cursor: grab; touch-action: none; user-select: none; }
+.team-card:active { cursor: grabbing; }
+.team-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; pointer-events: none; }
+.team-card p { padding-top: 12px; font-size: clamp(12px, 1.4vw, 19px); letter-spacing: -.02em; font-weight: 500; }
+.team-hint { text-align: center; color: #a6b5b3; font-size: 14px; }
+@media (max-width: 600px) { .team-anchor { height: 540px; } .team-card { padding: 8px; } }
