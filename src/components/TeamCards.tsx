@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef } from "react";
-import type { PointerEvent } from "react";
+import { useLayoutEffect, useId, useRef } from "react";
+import { clamp, makeLanyard } from "./lanyard";
 import mark from "../assets/team-mark-studio.png";
 import vitaly from "../assets/team-vitaly-editorial.png";
 import "./team-cards.css";
@@ -27,204 +27,178 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
   const card = useRef<HTMLDivElement>(null);
   const cord = useRef<SVGGElement>(null);
   const textureId = useId().replace(/:/g, "");
-  const state = useRef({ x: 0, y: 220, vx: 0, vy: 0, targetX: 0, targetY: 220, dragging: false, offsetX: 0, offsetY: 0 });
-
-  useEffect(() => {
-    let frame = 0;
-    const paths = cord.current!.querySelectorAll("path");
-    let resting = 0;
-    const wake = () => {
-      resting = 0;
-      if (!frame && visible) {
-        previous = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
-    };
+  useLayoutEffect(() => {
+    const host = anchor.current!;
     const badge = card.current!;
+    const paths = cord.current!.querySelectorAll<SVGPathElement>("path");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let tx = 0, ty = 0, lx = 0, ly = 0;
-    const aim = (event: globalThis.PointerEvent) => {
-      if (reduced.matches) return;
-      const rect = badge.getBoundingClientRect();
-      tx = Math.max(-1, Math.min(1, 2 * (event.clientX - rect.left) / rect.width - 1));
-      ty = Math.max(-1, Math.min(1, 2 * (event.clientY - rect.top) / rect.height - 1));
-      wake();
-    };
-    const neutral = () => { tx = ty = 0; wake(); };
-    badge.addEventListener("pointermove", aim);
-    badge.addEventListener("pointerleave", neutral);
-    badge.addEventListener("lostpointercapture", neutral);
-    badge.addEventListener("pointerdown", wake);
-    let previous = performance.now();
-    let accumulator = 0;
-    const step = 1 / 120;
-    const nodes = Array.from({ length: 11 }, (_, i) => ({ x: 0, y: i * 22, px: 0, py: i * 22 }));
     const side = serial.endsWith("1") ? 1 : -1;
-    let origin = 0;
-    const resize = new ResizeObserver(([entry]) => {
-      origin = side * entry.contentRect.width / 2;
-      wake();
-    });
-    resize.observe(anchor.current!);
-    let yaw = 0, spin = 0;
-    let angle = 0;
-    let angularVelocity = 0;
-    let visible = false;
-    let entered = false;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) wake();
-      else { cancelAnimationFrame(frame); frame = 0; }
-      if (visible && !entered) {
-        entered = true;
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          state.current.vx = name.startsWith("Марк") ? -170 : 190;
-          angularVelocity = .2;
-        }
-      }
-    });
-    if (anchor.current) observer.observe(anchor.current);
-    const tick = (now: number) => {
-      frame = 0;
-      const dt = Math.min((now - previous) / 1000, .05);
-      accumulator += dt;
-      const follow = 1 - Math.exp(-16 * dt);
-      lx += (tx - lx) * follow;
-      ly += (ty - ly) * follow;
-      previous = now;
-      const s = state.current;
-      while (accumulator >= step) {
-        const length = Math.max(1, Math.hypot(s.x, s.y));
-        // Gravity and a tension-only elastic cord. Rest length balances at 220px.
-        const stretch = Math.max(0, length - 200);
-        const radialSpeed = (s.x * s.vx + s.y * s.vy) / length;
-        const tension = stretch > 0
-          ? Math.max(0, stretch * 48 + 5 * radialSpeed + .12 * Math.max(0, stretch - 46) ** 2)
-          : 0;
-        let ax = -tension * s.x / length - 1.8 * s.vx;
-        let ay = 960 - tension * s.y / length - 1.8 * s.vy;
-        if (s.dragging) {
-          ax += (s.targetX - s.x) * 1800 - s.vx * 75;
-          ay += (s.targetY - s.y) * 1800 - s.vy * 75;
-        }
-        s.vx += ax * step;
-        s.vy += ay * step;
-        s.x += s.vx * step;
-        s.y += s.vy * step;
-        angularVelocity += (-30 * (angle + Math.atan2(s.x, Math.max(70, s.y))) - 2.6 * angularVelocity - Math.max(-3200, Math.min(3200, ax)) * .003) * step;
-        angle += angularVelocity * step;
-        const targetYaw = reduced.matches ? 0 : side * 9 + lx * 32 + Math.max(-38, Math.min(38, s.vx * .06 + s.x * .1));
-        spin += ((targetYaw - yaw) * 105 - spin * 12) * step;
-        yaw += spin * step;
-        // Verlet rope particles carry the wave between fixed anchor and weighted badge.
-        for (let i = 1; i < nodes.length - 1; i++) {
-          const node = nodes[i];
-          const x = node.x;
-          const y = node.y;
-          node.x += (node.x - node.px) * .985;
-          node.y += (node.y - node.py) * .985 + 600 * step * step;
-          node.px = x;
-          node.py = y;
-        }
-        const segment = Math.max(200, Math.hypot(s.x, s.y)) / (nodes.length - 1);
-        const tip = nodes[nodes.length - 1];
-        tip.x = s.x;
-        tip.y = s.y;
-        for (let pass = 0; pass < 6; pass++) {
-          for (let i = 0; i < nodes.length - 1; i++) {
-            const a = nodes[i];
-            const b = nodes[i + 1];
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            const distance = Math.max(.001, Math.hypot(dx, dy));
-            const correction = (distance - segment) / distance;
-            const aWeight = i === 0 ? 0 : 1;
-            const bWeight = i === nodes.length - 2 ? 0 : 1;
-            const weight = aWeight + bWeight;
-            a.x += dx * correction * aWeight / weight;
-            a.y += dy * correction * aWeight / weight;
-            b.x -= dx * correction * bWeight / weight;
-            b.y -= dy * correction * bWeight / weight;
-          }
-        }
-        accumulator -= step;
-      }
-      if (card.current) card.current.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${angle}rad) perspective(850px) rotateY(${yaw}deg) rotateX(${-ly * 14}deg)`;
+    let width = badge.offsetWidth;
+    let rig = makeLanyard(width, side);
+    let visible = false, entered = false;
+    let frame = 0, previous = 0, accumulator = 0;
+    const dt = 1 / 120;
+    let tx = 0, ty = 0, lx = 0, ly = 0;
+    let pointer: number | null = null;
+    let offsetX = 0, offsetY = 0;
+
+    function render() {
+      const { body, rotation, straps } = rig;
+      badge.style.transform = `translate3d(${body.x}px,${body.y}px,0) rotate(${rotation.roll}rad) perspective(900px) rotateY(${rotation.yaw}deg) rotateX(${rotation.pitch}deg)`;
       badge.style.setProperty("--light-x", (50 + lx * 47).toFixed(1) + "%");
       badge.style.setProperty("--light-y", (50 + ly * 47).toFixed(1) + "%");
-      card.current?.style.setProperty("--shine", Math.max(-85, Math.min(85, yaw * 1.5 + angle * 95 + s.x * .45 + s.vx * .025)).toFixed(1) + "%");
-      // Project the moving rope onto two straps sharing a concealed top anchor.
-      for (const branch of [-1, 1]) {
-        let d = `M${origin},0`;
-        let px = origin, py = 0;
-        for (let i = 1; i < nodes.length; i++) {
-          const t = i / (nodes.length - 1);
-          const spread = Math.min(42, Math.abs(origin) * .24) * Math.sin(Math.PI * t);
-          const x = nodes[i].x + origin * (1 - t) + branch * spread * Math.cos(yaw * Math.PI / 180);
-          const y = nodes[i].y;
-          d += ` Q${px},${py} ${(px+x)/2},${(py+y)/2}`;
-          px = x;
-          py = y;
-        }
-        d += ` L${s.x},${s.y}`;
-        const index = branch === -1 ? 0 : 2;
-        paths[index].setAttribute("d", d);
-        paths[index + 1].setAttribute("d", d);
+      badge.style.setProperty("--shine", clamp(rotation.yaw * 1.6 + rotation.roll * 75, -78, 78).toFixed(1) + "%");
+      straps.forEach((strap, i) => {
+        const d = strap.path();
+        paths[2 * i].setAttribute("d", d);
+        paths[2 * i + 1].setAttribute("d", d);
+      });
+    }
+
+    function tick(now: number) {
+      frame = 0;
+      const elapsed = clamp((now - previous) / 1000, 0, .05);
+      previous = now;
+      accumulator += elapsed;
+      const follow = 1 - Math.exp(-16 * elapsed);
+      lx += (tx - lx) * follow;
+      ly += (ty - ly) * follow;
+      while (accumulator >= dt) {
+        rig.step(dt, lx, ly, reduced.matches);
+        accumulator -= dt;
       }
-      const quiet = Math.abs(spin) < .15 && Math.abs(tx - lx) + Math.abs(ty - ly) < .002 && !s.dragging && Math.abs(s.x) + Math.abs(s.y - 220) +
-        Math.abs(s.vx) + Math.abs(s.vy) + 100 * Math.abs(angularVelocity) < .3;
-      resting = quiet ? resting + 1 : 0;
-      if (resting < 12) frame = requestAnimationFrame(tick);
-    };
-    const release = () => { state.current.dragging = false; };
+      render();
+      if (!rig.settled() || Math.abs(tx - lx) + Math.abs(ty - ly) > .002) {
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    function wake() {
+      if (frame || !visible) return;
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function press(event: PointerEvent) {
+      if (event.button !== 0 || pointer !== null) return;
+      const rect = host.getBoundingClientRect();
+      pointer = event.pointerId;
+      badge.setPointerCapture(pointer);
+      offsetX = event.clientX - rect.left - rect.width / 2 - rig.body.x;
+      offsetY = event.clientY - rect.top - rig.body.y;
+      rig.grip.x = rig.body.x;
+      rig.grip.y = rig.body.y;
+      rig.grip.active = true;
+      wake();
+    }
+    function move(event: PointerEvent) {
+      if (pointer !== null && event.pointerId !== pointer) return;
+      const rect = host.getBoundingClientRect();
+      const x = event.clientX - rect.left - rect.width / 2;
+      const y = event.clientY - rect.top;
+      if (!reduced.matches) {
+        tx = clamp((x - rig.body.x) * 2 / width, -1, 1);
+        ty = clamp((y - rig.body.y - 34) * 2 / badge.offsetHeight - 1, -1, 1);
+      }
+      if (rig.grip.active) {
+        const reach = Math.min(width * .85, rect.width * .58);
+        const outer = Math.max(10, (rect.width - width) * .5 + 8);
+        rig.grip.x = clamp(x - offsetX, side === 1 ? -outer : -reach, side === 1 ? reach : outer);
+        rig.grip.y = clamp(y - offsetY, rig.drop * .46, rig.drop + width * .36);
+      }
+      wake();
+    }
+    function neutral() {
+      tx = ty = 0;
+      wake();
+    }
+    function release() {
+      pointer = null;
+      rig.grip.active = false;
+      neutral();
+    }
+
+    const resize = new ResizeObserver(() => {
+      if (width === badge.offsetWidth) return;
+      width = badge.offsetWidth;
+      rig = makeLanyard(width, side);
+      release();
+      render();
+    });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        return;
+      }
+      if (!entered && !reduced.matches) {
+        rig.body.vx = width * (side === 1 ? .44 : -.29);
+      }
+      entered = true;
+      wake();
+    });
+    render();
+    resize.observe(badge);
+    observer.observe(host);
+    badge.addEventListener("pointerdown", press);
+    badge.addEventListener("pointermove", move);
+    badge.addEventListener("pointerleave", neutral);
+    badge.addEventListener("lostpointercapture", release);
     window.addEventListener("blur", release);
     return () => {
-      badge.removeEventListener("pointermove", aim);
+      badge.removeEventListener("pointerdown", press);
+      badge.removeEventListener("pointermove", move);
       badge.removeEventListener("pointerleave", neutral);
-      badge.removeEventListener("lostpointercapture", neutral);
-      cancelAnimationFrame(frame); resize.disconnect(); observer.disconnect(); badge.removeEventListener("pointerdown", wake); window.removeEventListener("blur", release); };
-  }, [name, serial]);
+      badge.removeEventListener("lostpointercapture", release);
+      window.removeEventListener("blur", release);
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      observer.disconnect();
+    };
+  }, [serial]);
 
-  const move = (event: PointerEvent<HTMLDivElement>) => {
-    const s = state.current;
-    if (!s.dragging) return;
-    const rect = anchor.current?.getBoundingClientRect();
-    if (!rect) return;
-    s.targetX = Math.max(-rect.width * .8, Math.min(rect.width * .8, event.clientX - rect.left - rect.width / 2 - s.offsetX));
-    s.targetY = Math.max(70, Math.min(370, event.clientY - rect.top - s.offsetY));
-  };
   return (
     <div ref={anchor} className="team-anchor">
       <svg className="team-cord" aria-hidden="true">
         <defs>
-          <pattern id={textureId} width="4" height="6" patternUnits="userSpaceOnUse">
-            <rect width="4" height="6" fill="#252829" />
-            <path d="M0 1h4 M0 4h4" stroke="#414747" strokeWidth=".6" />
+          <pattern id={textureId} width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#292b2c" />
+            <path d="M-1 1l2-2 M0 4l4-4 M3 5l2-2" stroke="#565858" strokeWidth=".8" />
+            <path d="M0 1h4 M0 3h4" stroke="#121516" strokeWidth=".6" />
           </pattern>
         </defs>
         <g ref={cord}>
-          {[0, 1].map(i => <g key={i} opacity={i ? 1 : .78}>
-          <path className="team-cord__edge" d="M0,0 L0,220" />
-          <path className="team-cord__weave" d="M0,0 L0,220" stroke={`url(#${textureId})`} />
+          {[0, 1].map(i => <g key={i} opacity={i ? 1 : .82}>
+            <path className="team-cord__edge" />
+            <path className="team-cord__weave" stroke={`url(#${textureId})`} />
           </g>)}
         </g>
       </svg>
-
-      <div ref={card} className="team-card" role="group" aria-label={name}
-        onPointerDown={(event) => {
-          if (event.pointerType === "mouse" && event.button !== 0) return;
-          const rect = anchor.current!.getBoundingClientRect();
-          const s = state.current;
-          s.offsetX = event.clientX - rect.left - rect.width / 2 - s.x;
-          s.offsetY = event.clientY - rect.top - s.y;
-          s.targetX = s.x; s.targetY = s.y; s.dragging = true;
-          event.currentTarget.setPointerCapture(event.pointerId);
-        }}
-        onPointerMove={move}
-        onPointerUp={() => { state.current.dragging = false; }}
-        onPointerCancel={() => { state.current.dragging = false; }}
-        onLostPointerCapture={() => { state.current.dragging = false; }}>
-        <span className="team-card__clip" aria-hidden="true" />
+      <div ref={card} className="team-card" role="group" aria-label={name}>
+        <svg className="team-card__clip" viewBox="0 0 36 54" aria-hidden="true">
+          <defs>
+            <linearGradient id={textureId + "metal"}>
+              <stop stopColor="#474b4c" />
+              <stop offset=".22" stopColor="#e2e2de" />
+              <stop offset=".47" stopColor="#777b79" />
+              <stop offset=".64" stopColor="#414444" />
+              <stop offset=".88" stopColor="#c8ceca" />
+              <stop offset="1" stopColor="#686b69" />
+            </linearGradient>
+          </defs>
+          <rect x="6" y="1" width="24" height="12" rx="2" fill="#191b1b" stroke="#505251" />
+          <path d="M8 5h20" stroke="#83817b" strokeDasharray="2 2" strokeWidth=".8" />
+          <g stroke={`url(#${textureId}metal)`} fill="none" strokeWidth="3">
+            <path d="M6 9H4Q2 9 4 13L12 21Q18 26 24 21L32 13Q34 9 30 9Z"/>
+            <path d="M18 29C7 30 10 47 18 48C26 48 26 42 25 38L21 31Z"/>
+          </g>
+          <g fill={`url(#${textureId}metal)`}>
+            <rect x="14" y="20" width="8" height="11" rx="3" />
+            <rect x="12" y="24" width="12" height="5" rx="2" />
+            <path d="M20 29L29 31L28 34L23 34Z" />
+          </g>
+        </svg>
         <span className="team-card__slot" aria-hidden="true" />
         <div className="badge-photo"><img src={photo} alt={name} loading="lazy" decoding="async" draggable={false} /></div>
         <p>{name}</p>
@@ -235,7 +209,7 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
 }
 
 export default function TeamCards() {
-  return <section className="team-section gut" aria-label="Команда">
+  return <section id="team" className="team-section gut" aria-label="Команда">
     <div className="team-hangers">
       <Card serial="61102601" name="Виталий Корепанов" photo={vitaly} />
       <Card serial="61102602" name="Марк Ажусин" photo={mark} />
