@@ -17,10 +17,9 @@ export default function Manifesto() {
         ease: "none",
         scrollTrigger: {
           trigger: root.current,
-          start: "top top",
-          end: "+=220%",
-          pin: true,
-          scrub: 0.6,
+          start: "top 75%",
+          end: "bottom 40%",
+          scrub: true,
         },
       });
     }, root);

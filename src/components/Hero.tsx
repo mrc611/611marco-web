@@ -18,11 +18,13 @@ export default function Hero({ started }: { started: boolean }) {
         .fromTo("[data-hero-sub]", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.55);
 
       gsap.to(".studio-hero__number", {
-        yPercent: -28, scale: 1.12, opacity: 0.12, filter: "blur(6px)", ease: "none",
-        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 1 },
+        yPercent: -28, scale: 1.12, opacity: 0.12, ease: "none",
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
       });
       const skew = gsap.quickTo(".studio-hero__body", "skewY", { duration: 0.4, ease: "power3" });
       ScrollTrigger.create({
+        onLeave: () => skew(0),
+        onLeaveBack: () => skew(0),
         onUpdate: (self) => skew(gsap.utils.clamp(-6, 6, self.getVelocity() / -900)),
       });
     }, hero);

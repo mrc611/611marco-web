@@ -17,7 +17,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       const tl = gsap.timeline();
       tl.to(state, {
         v: 100,
-        duration: 1.15,
+        duration: .52,
         ease: "power2.inOut",
         onUpdate: () => {
           if (counter.current)
@@ -27,11 +27,11 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
         .fromTo(
           bar.current,
           { scaleX: 0 },
-          { scaleX: 1, duration: 1.15, ease: "power2.inOut" },
+          { scaleX: 1, duration: .52, ease: "power2.inOut" },
           0
         )
-        .to(root.current, { yPercent: -101, duration: 1, ease: EASE, delay: 0.12 })
-        .add(() => onDone(), "-=1.05")
+        .to(root.current, { yPercent: -101, duration: .65, ease: EASE })
+        .add(() => onDone(), "-=0.65")
         .call(() => {
           gsap.set(root.current, { display: "none" });
         });

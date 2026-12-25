@@ -13,6 +13,17 @@ function Card({ name, photo }: { name: string; photo: string }) {
 
   useEffect(() => {
     let frame = 0;
+    const paths = cord.current!.querySelectorAll("path");
+    let resting = 0;
+    const wake = () => {
+      resting = 0;
+      if (!frame && visible) {
+        previous = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    const badge = card.current!;
+    badge.addEventListener("pointerdown", wake);
     let previous = performance.now();
     let accumulator = 0;
     const step = 1 / 120;
@@ -23,35 +34,41 @@ function Card({ name, photo }: { name: string; photo: string }) {
     let entered = false;
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible) wake();
+      else { cancelAnimationFrame(frame); frame = 0; }
       if (visible && !entered) {
         entered = true;
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          state.current.vx = name.startsWith("Марк") ? -55 : 70;
+          state.current.vx = name.startsWith("Марк") ? -170 : 190;
           angularVelocity = .2;
         }
       }
     });
     if (anchor.current) observer.observe(anchor.current);
     const tick = (now: number) => {
-      if (!visible) { previous = now; frame = requestAnimationFrame(tick); return; }
+      frame = 0;
       accumulator += Math.min((now - previous) / 1000, .05);
       previous = now;
       const s = state.current;
       while (accumulator >= step) {
         const length = Math.max(1, Math.hypot(s.x, s.y));
         // Gravity and a tension-only elastic cord. Rest length balances at 220px.
-        const tension = Math.max(0, length - 180) * 24;
+        const stretch = Math.max(0, length - 200);
+        const radialSpeed = (s.x * s.vx + s.y * s.vy) / length;
+        const tension = stretch > 0
+          ? Math.max(0, stretch * 48 + 5 * radialSpeed + .12 * Math.max(0, stretch - 46) ** 2)
+          : 0;
         let ax = -tension * s.x / length - 1.8 * s.vx;
         let ay = 960 - tension * s.y / length - 1.8 * s.vy;
         if (s.dragging) {
-          ax += (s.targetX - s.x) * 180 - s.vx * 22;
-          ay += (s.targetY - s.y) * 180 - s.vy * 22;
+          ax += (s.targetX - s.x) * 1800 - s.vx * 75;
+          ay += (s.targetY - s.y) * 1800 - s.vy * 75;
         }
         s.vx += ax * step;
         s.vy += ay * step;
         s.x += s.vx * step;
         s.y += s.vy * step;
-        angularVelocity += (-30 * (angle + Math.atan2(s.x, s.y)) - 2.6 * angularVelocity - ax * .003) * step;
+        angularVelocity += (-30 * (angle + Math.atan2(s.x, Math.max(70, s.y))) - 2.6 * angularVelocity - Math.max(-3200, Math.min(3200, ax)) * .003) * step;
         angle += angularVelocity * step;
         // Verlet rope particles carry the wave between fixed anchor and weighted badge.
         for (let i = 1; i < nodes.length - 1; i++) {
@@ -63,10 +80,11 @@ function Card({ name, photo }: { name: string; photo: string }) {
           node.px = x;
           node.py = y;
         }
-        const segment = Math.max(220, Math.hypot(s.x, s.y) * 1.005) / (nodes.length - 1);
-        for (let pass = 0; pass < 10; pass++) {
-          Object.assign(nodes[0], { x: 0, y: 0 });
-          Object.assign(nodes[nodes.length - 1], { x: s.x, y: s.y });
+        const segment = Math.max(200, Math.hypot(s.x, s.y)) / (nodes.length - 1);
+        const tip = nodes[nodes.length - 1];
+        tip.x = s.x;
+        tip.y = s.y;
+        for (let pass = 0; pass < 6; pass++) {
           for (let i = 0; i < nodes.length - 1; i++) {
             const a = nodes[i];
             const b = nodes[i + 1];
@@ -87,19 +105,22 @@ function Card({ name, photo }: { name: string; photo: string }) {
       }
       if (card.current) card.current.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${angle}rad)`;
       const path = nodes.reduce((d, node, i) => i === 0 ? "M0,0" : `${d} Q${nodes[i - 1].x},${nodes[i - 1].y} ${(nodes[i - 1].x + node.x) / 2},${(nodes[i - 1].y + node.y) / 2}`, "") + ` L${s.x},${s.y}`;
-      cord.current?.querySelectorAll("path").forEach((element) => element.setAttribute("d", path));
-      frame = requestAnimationFrame(tick);
+      paths.forEach((element) => element.setAttribute("d", path));
+      const quiet = !s.dragging && Math.abs(s.x) + Math.abs(s.y - 220) +
+        Math.abs(s.vx) + Math.abs(s.vy) + 100 * Math.abs(angularVelocity) < .3;
+      resting = quiet ? resting + 1 : 0;
+      if (resting < 12) frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
     const release = () => { state.current.dragging = false; };
     window.addEventListener("blur", release);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("blur", release); };
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); badge.removeEventListener("pointerdown", wake); window.removeEventListener("blur", release); };
   }, [name]);
 
   const move = (event: PointerEvent<HTMLDivElement>) => {
     const s = state.current;
+    if (!s.dragging) return;
     const rect = anchor.current?.getBoundingClientRect();
-    if (!s.dragging || !rect) return;
+    if (!rect) return;
     s.targetX = Math.max(-rect.width * .8, Math.min(rect.width * .8, event.clientX - rect.left - rect.width / 2 - s.offsetX));
     s.targetY = Math.max(70, Math.min(370, event.clientY - rect.top - s.offsetY));
   };

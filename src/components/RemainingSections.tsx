@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { gsap, ScrollTrigger } from "../lib/gsap";
-import { PROJECTS, VULNERABILITIES, AUDIT_STEPS, QUIZ } from "../arena-data";
+import { gsap } from "../lib/gsap";
+import { VULNERABILITIES, AUDIT_STEPS, QUIZ } from "../arena-data";
 import { SERVICES } from "../arena-services";
 import "./remaining-sections.css";
 import ProjectScene from "./ProjectScene";
@@ -72,6 +72,17 @@ export default function RemainingSections() {
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
+      const reveal = (selector: string, from: gsap.TweenVars) => {
+        root.current!.querySelectorAll(selector).forEach(element => {
+          gsap.from(element, { ...from, ease: "none", scrollTrigger: {
+            trigger: element, start: "top bottom", end: "top 56%", scrub: true,
+          } });
+        });
+      };
+      reveal(".service-panel", { scale: .93, rotation: -2 });
+      reveal(".business-scanner", { clipPath: "inset(0 10% round 36px)" });
+      reveal(".studio-work h2", { xPercent: -8, skewX: -10 });
+      reveal(".studio-results strong", { rotationX: -80, transformOrigin: "bottom" });
       root.current?.querySelectorAll("[data-reveal]").forEach(element => {
         gsap.from(element, { y: 36, opacity: 0, duration: .9, ease: "expo.out", scrollTrigger: { trigger: element, start: "top 92%", once: true } });
       });
@@ -108,25 +119,6 @@ export default function RemainingSections() {
     <section id="work" className="studio-work gut section-space">
       <header className="section-intro" data-reveal><h2>Запечатанные<br /><span>кейсы</span></h2></header>
       <ProjectScene />
-      {PROJECTS.map((project, index) => <details id={"case-" + project.id} className="project-case" key={project.id} onToggle={() => ScrollTrigger.refresh()}>
-        <summary>
-          <span className="project-case__number label">Кейс · 0{index + 1} / {project.year}</span>
-          <div className="project-case__heading"><span className="label">{project.type}</span><h3>{project.title}</h3><p>{project.tagline}</p></div>
-          <span className="case-toggle" aria-hidden="true">+</span>
-        </summary>
-        <div className="case-body">
-          <a className="project-case__visual" href={project.url} target="_blank" rel="noreferrer" aria-label={`Открыть ${project.domain}`}>
-            <img src={project.image} alt={project.imageAlt} loading="lazy" />
-            <span className="project-case__visit label">Открыть продукт ↗</span>
-          </a>
-          <div className="project-case__content">
-            <div className="case-metrics">{project.highlights.map(item => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div>
-            <h4>Что сделано</h4>
-            <ul className="project-case__facts">{project.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
-            <div className="project-case__bottom"><p className="label">{project.stack.join(" · ")}</p><a className="label" href={project.url} target="_blank" rel="noreferrer">{project.domain} ↗</a></div>
-          </div>
-        </div>
-      </details>)}
     </section>
     <footer id="contact" className="studio-contact gut section-space">
       <div className="studio-results" data-reveal>

@@ -2,8 +2,8 @@
 .team-hangers { display: grid; grid-template-columns: 1fr 1fr; max-width: 860px; margin: auto; }
 .team-anchor { position: relative; height: 650px; border-top: 1px solid #b7fff944; }
 .team-cord { position: absolute; left: 50%; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
-.team-cord path { fill: none; }
-.team-cord__edge { stroke: #ff6831; stroke-width: 14; filter: drop-shadow(2px 4px 3px #0008); }
+.team-cord > g path { fill: none; }
+.team-cord__edge { stroke: #ff6831; stroke-width: 14; }
 .team-cord__weave { stroke-width: 10; }
 .team-anchor__mount { position: absolute; left: 50%; top: -3px; width: 24px; height: 8px; margin-left: -12px; border-radius: 2px; background: linear-gradient(#606665, #1a2020); box-shadow: 0 3px 7px #000; }
 .team-card__clip { position: absolute; top: -18px; left: calc(50% - 9px); width: 18px; height: 28px; border: 3px solid #939d99; border-radius: 5px; background: linear-gradient(90deg,#333,#b6bbb5 46%,#424947 60%); box-shadow: 1px 2px 3px #0006; }
