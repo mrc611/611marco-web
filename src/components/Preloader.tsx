@@ -47,8 +47,8 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       aria-hidden="true"
     >
       <div className="flex items-start justify-between">
-        <span className="label opacity-70">Mark Azhusin — 611marco</span>
-        <span className="label opacity-70">Portfolio / 2026</span>
+        <span className="label opacity-70">611®</span>
+        <span className="label opacity-70">загрузка системы</span>
       </div>
 
       <div className="flex items-end justify-between gap-6">
