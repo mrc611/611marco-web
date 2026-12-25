@@ -11,7 +11,7 @@ import { gsap, ScrollTrigger, initSmoothScroll } from "./lib/gsap";
 
 export default function App() {
   const [ready, setReady] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
     let lenis: ReturnType<typeof initSmoothScroll> = null;
