@@ -48,9 +48,10 @@ export function initSmoothScroll() {
   if (prefersReduced()) return null;
   if (lenis) return lenis;
   lenis = new Lenis({
-    duration: 1.15,
-    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    touchMultiplier: 1.6,
+    lerp: .145,
+    anchors: true,
+
+    touchMultiplier: 1,
   });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time: number) => lenis?.raf(time * 1000));

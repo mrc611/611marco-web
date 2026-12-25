@@ -1,0 +1,20 @@
+.manifesto {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(48px, 9vh, 120px);
+  background: #090a0c;
+  color: #efeee8;
+}
+.manifesto p {
+  max-width: 26ch;
+  font-size: clamp(28px, 4.6vw, 88px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  font-weight: 500;
+}
+.manifesto-word { display: inline-block; white-space: pre; }
+.manifesto-accent { color: #b7fff9; }
+@media (max-width: 760px) {
+  .manifesto p { font-size: clamp(26px, 6.6vw, 48px); }
+}

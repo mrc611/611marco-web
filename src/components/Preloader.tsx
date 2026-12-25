@@ -17,7 +17,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       const tl = gsap.timeline();
       tl.to(state, {
         v: 100,
-        duration: 1.15,
+        duration: .52,
         ease: "power2.inOut",
         onUpdate: () => {
           if (counter.current)
@@ -27,11 +27,11 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
         .fromTo(
           bar.current,
           { scaleX: 0 },
-          { scaleX: 1, duration: 1.15, ease: "power2.inOut" },
+          { scaleX: 1, duration: .52, ease: "power2.inOut" },
           0
         )
-        .to(root.current, { yPercent: -101, duration: 1, ease: EASE, delay: 0.12 })
-        .add(() => onDone(), "-=1.05")
+        .to(root.current, { yPercent: -101, duration: .65, ease: EASE })
+        .add(() => onDone(), "-=0.65")
         .call(() => {
           gsap.set(root.current, { display: "none" });
         });
@@ -47,8 +47,8 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       aria-hidden="true"
     >
       <div className="flex items-start justify-between">
-        <span className="label opacity-70">Mark Azhusin — 611marco</span>
-        <span className="label opacity-70">Portfolio / 2026</span>
+        <span className="label opacity-70">611®</span>
+        <span className="label opacity-70">загрузка системы</span>
       </div>
 
       <div className="flex items-end justify-between gap-6">

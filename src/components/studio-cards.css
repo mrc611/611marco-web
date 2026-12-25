@@ -1,0 +1,232 @@
+/* Each atlas contains four objects on black in reading order. */
+[data-print="0"] { --print: 0% 0%; }
+[data-print="1"] { --print: 100% 0%; }
+[data-print="2"] { --print: 0% 100%; }
+[data-print="3"] { --print: 100% 100%; }
+
+.service-stack {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr);
+  isolation:isolate;
+}
+.service-marker { height:0; pointer-events:none; }
+.service-layer {
+  position:static;
+  z-index:0;
+  top:clamp(22px,7svh,84px);
+  margin-bottom:clamp(14px,1.5vw,28px);
+  --ground:#101c1b;
+  --ink:#f5f6f1;
+  --wash:#27534d;
+  --accent:#aff7e4;
+}
+.service-layer.fits-screen { position:sticky; }
+.service-layer:not(.fits-screen) .service-panel {
+  filter:none !important; opacity:1 !important; transform:none !important;
+}
+.service-layer[data-print="1"] { --ground:#17181b; --wash:#45494c; --accent:#d6dae2; }
+.service-layer[data-print="2"] { --ground:#e5e3dc; --wash:#fffefb; --ink:#171817; --accent:#292927; }
+.service-layer[data-print="3"] { --ground:#21130e; --wash:#793015; --accent:#ff824a; margin-bottom:0; }
+.service-panel {
+  --pad:clamp(34px,4.5vw,88px);
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  grid-template-rows:auto 1fr auto;
+  align-items:center;
+  gap:32px 0;
+  min-height:clamp(440px,39vw,720px);
+  padding:var(--pad);
+  color:var(--ink);
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:18px;
+  background:radial-gradient(ellipse 55% 110% at 79% 85%,var(--wash),transparent 83%),var(--ground);
+  box-shadow:inset 0 0 0 1px #fff2,0 -16px 42px #0002;
+  transform-origin:50% 10%;
+}
+.service-index { display:flex; gap:12px; align-items:center; font-size:13px; color:color-mix(in srgb,var(--ink) 62%,transparent); }
+.service-index span { color:var(--accent); }
+.service-index i { width:42px; height:1px; background:currentColor; opacity:.5; }
+.service-copy, .service-panel ul { grid-column:1; }
+.service-panel .service-copy h3 {
+  font-size:clamp(42px,5.85vw,125px); letter-spacing:-.066em; line-height:.98;
+  font-weight:550;
+}
+.service-panel .service-copy p {
+  max-width:40ch; margin-top:clamp(18px,2vw,36px); line-height:1.45;
+  font-size:clamp(16px,1.43vw,26px); letter-spacing:-.018em; opacity:.8;
+}
+.service-panel ul {
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 0;
+  color:var(--accent); font-size:clamp(13px,1.05vw,20px); letter-spacing:-.01em;
+}
+.service-panel li:not(:last-child)::after { content:"/"; margin:0 .78em; opacity:.45; }
+.service-plate {
+  position:absolute; inset:0 0 0 53%;
+  display:grid; place-items:center; pointer-events:none; user-select:none;
+}
+.service-type {
+  position:absolute; right:-.05em; bottom:-.16em; font-size:clamp(128px,15vw,350px);
+  color:var(--ink); font-weight:800; letter-spacing:-.09em; line-height:1; opacity:.065;
+}
+.service-object {
+  width:min(100%,39vw,700px); aspect-ratio:1;
+  background:url("../assets/disciplines.webp") var(--print) / 200% 200% no-repeat;
+  mix-blend-mode:screen;
+}
+.service-layer[data-print="2"] .service-object { filter:invert(1); mix-blend-mode:multiply; }
+
+@media (max-width:760px) {
+  .service-layer { top:16px; }
+  .service-panel {
+    --pad:clamp(20px,5.6vw,36px);
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    padding:var(--pad); gap:20px; border-radius:13px;
+  }
+  .service-index { position:absolute; left:var(--pad); top:var(--pad); z-index:1; font-size:11px; gap:7px; }
+  .service-index i { width:22px; }
+  .service-plate { position:relative; inset:auto; grid-row:1; height:clamp(184px,56vw,300px); }
+  .service-type { right:-.23em; bottom:-.05em; font-size:26vw; }
+  .service-object { width:clamp(185px,56vw,295px); }
+  .service-copy { grid-row:2; }
+  .service-panel .service-copy h3 { font-size:clamp(31px,10vw,62px); }
+  .service-panel .service-copy p { margin-top:13px; line-height:1.4; }
+  .service-panel ul { grid-row:3; font-size:12px; }
+  .service-panel li:not(:last-child)::after { margin:0 .48em; }
+}
+
+/* Diagnostic plates */
+.vulnerability-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,1.6vw,30px);
+}
+.audit-card {
+  --pad:clamp(22px,2.5vw,52px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto 1fr auto;
+  position:relative;
+  isolation:isolate;
+  background:linear-gradient(145deg,#161a1c,#0d1012 80%);
+  border:1px solid #ffffff21;
+  border-radius:12px;
+  padding:var(--pad) var(--pad) 0;
+  overflow:hidden;
+}
+.audit-caption {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-size:clamp(10px,.87vw,15px); letter-spacing:.075em; text-transform:uppercase;
+  color:#b4bbbd;
+}
+.audit-caption span:first-child { color:#ff8351; white-space:nowrap; }
+.radiograph, .audit-symptoms { grid-area:2/1; margin-block:clamp(16px,1.6vw,30px) clamp(22px,2.2vw,44px); }
+.radiograph {
+  position:relative; overflow:hidden; display:grid; place-items:center;
+  height:clamp(245px,24vw,510px);
+  background:
+    linear-gradient(to bottom, #afdbeb09 1px,transparent 1px) center / 8% 12.5%,
+    linear-gradient(to right, #afdbeb09 1px,transparent 1px) center / 8% 12.5%,
+    radial-gradient(ellipse closest-side,#2d41486b,transparent);
+  box-shadow:inset 0 0 0 1px #c4e5ea12;
+}
+.radiograph::before, .radiograph::after {
+  position:absolute; content:""; inset:0; pointer-events:none;
+  --mark:linear-gradient(#9fa8ab,#9fa8ab);
+  background:var(--mark) left top/10px 1px, var(--mark) left top/1px 10px,
+    var(--mark) right top/10px 1px, var(--mark) right top/1px 10px;
+  background-repeat:no-repeat;
+}
+.radiograph::after { transform:scaleY(-1); }
+.scan-ruler {
+  position:absolute; top:30%; bottom:30%; width:5px; right:0;
+  background:repeating-linear-gradient(#fff5 0 1px,transparent 1px 9px);
+}
+.radiograph-print {
+  position:absolute; height:100%; aspect-ratio:1; max-width:100%;
+  background:url("../assets/radiographs.webp") var(--print) / 200% 200% no-repeat;
+  mix-blend-mode:screen;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .radiograph-print {
+    --lens-x:50%;
+    --lens-y:50%;
+    --diameter:clamp(90px,9vw,160px);
+    cursor:crosshair;
+  }
+  .radiograph-print::before, .radiograph-print::after {
+    content:""; pointer-events:none; position:absolute; opacity:0; transition:opacity .18s ease;
+  }
+  .radiograph-print:hover::before, .radiograph-print:hover::after { opacity:1; }
+  .radiograph-print::before {
+    inset:0;
+    background:inherit;
+    background-color:#05090a;
+    clip-path:circle(calc(var(--diameter) / 3.2) at var(--lens-x) var(--lens-y));
+    transform-origin:var(--lens-x) var(--lens-y);
+    transform:scale(1.6);
+  }
+  .radiograph-print::after {
+    left:var(--lens-x); top:var(--lens-y); transform:translate(-50%,-50%);
+    width:var(--diameter); aspect-ratio:1;
+    border:1px solid #e5f8ff9c; border-radius:50%;
+    --tick:linear-gradient(#ff834f,#ff834f);
+    background:var(--tick) top center/1px 9px,var(--tick) bottom center/1px 9px,
+      var(--tick) center left/9px 1px,var(--tick) center right/9px 1px;
+    background-repeat:no-repeat;
+  }
+}
+.scan-band {
+  position:absolute; inset:-100% 0 100%; pointer-events:none; border-bottom:1px solid #ff8351;
+  background:linear-gradient(transparent 82%,#ff683122 98%,#ff68314d);
+  box-shadow:0 2px 12px #ff683138;
+  mask-image:linear-gradient(90deg,transparent,#000 17% 83%,transparent);
+}
+.vulnerability-grid .audit-card h3 { grid-row:3; font-size:clamp(30px,3.2vw,72px); letter-spacing:-.048em; line-height:1.04; text-wrap:balance; overflow-wrap:anywhere; }
+.vulnerability-grid .audit-card p { grid-row:4; color:#bbc3c4; line-height:1.45; max-width:44ch; margin-block:16px 28px; }
+.audit-toggle {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  border-top:1px solid #ffffff29; padding-block:20px; font-size:clamp(15px,1.1vw,22px);
+  text-align:left; grid-row:5; min-height:54px;
+}
+.audit-toggle span { display:grid; place-items:center; width:20px; height:20px; }
+.audit-toggle span::before, .audit-toggle span::after {
+  content:""; grid-area:1/1; width:18px; height:1.5px; background:#ff8351;
+}
+.audit-toggle span::after { transform:rotate(90deg); }
+.audit-toggle[aria-expanded=true] span::after { transform:rotate(0); }
+.audit-toggle:is(:hover,:focus-visible) { color:#ff986c; }
+.audit-symptoms {
+  position:relative; display:grid; align-content:center; counter-reset:symptom;
+  padding-inline:clamp(16px,2.25vw,42px);
+  opacity:0; visibility:hidden; transform:translateY(8px);
+  background:rgb(13 17 19/.79);
+}
+.audit-symptoms[aria-hidden=false] { opacity:1; visibility:visible; transform:none; }
+.audit-symptoms li {
+  display:flex; align-items:baseline; gap:16px; font-size:clamp(17px,1.6vw,32px);
+  letter-spacing:-.03em; line-height:1.2; padding-block:.72em;
+}
+.audit-symptoms li + li { border-top:1px solid #ffffff26; }
+.audit-symptoms li::before {
+  content:counter(symptom,decimal-leading-zero);
+  counter-increment:symptom; color:#ff8351; font:12px var(--font-mono);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .audit-toggle span::after { transition:transform .32s cubic-bezier(.2,.7,.3,1); }
+  .audit-symptoms { transition:transform .35s ease, opacity .25s, visibility .25s; }
+  .radiograph { transition:filter .35s ease; }
+  .audit-card:has([aria-expanded=true]) .radiograph { filter:blur(5px); }
+}
+@media (max-width:760px) {
+  .vulnerability-grid { grid-template-columns:minmax(0,1fr); }
+  .audit-card { --pad:clamp(16px,5vw,28px); }
+  .vulnerability-grid .audit-card h3 { font-size:clamp(24px,7.8vw,40px); }
+  .vulnerability-grid .audit-card p { margin-block:13px 20px; }
+  .radiograph { height:min(68vw,325px); }
+  .audit-toggle { padding-block:16px; }
+  .audit-caption { letter-spacing:.035em; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .scan-band { display:none; }
+}

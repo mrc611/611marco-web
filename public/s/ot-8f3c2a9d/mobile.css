@@ -1,0 +1,74 @@
+ .hud-bar, .hud-br, .dots, .hint, .rot { display: none !important; }
+ html { scroll-snap-type: y proximity !important; }
+ .proposal-simulator { background: #131b1d; color: #f4f4ef; padding: clamp(28px,6vw,80px); scroll-snap-align: start; }
+ .proposal-simulator__intro { max-width: 1120px; margin: 0 auto 24px; }
+ .proposal-simulator h2 { font-size: clamp(30px,4vw,60px); font-weight: 500; letter-spacing: -.035em; margin: 0 0 20px; line-height: 1.05; }
+ .proposal-simulator p { font-size: 17px; line-height: 1.5; max-width: 50ch; }
+ .proposal-simulator button { font: inherit; background: #ff6831; border: 0; border-radius: 3px; padding: 16px 22px; min-height: 48px; margin-top: 12px; cursor: pointer; color: #101817; }
+ #simulator-mount iframe { width: 100%; height: min(78svh,800px); min-height: 420px; border: 1px solid #ffffff30; display: block; border-radius: 8px; }
+@media screen and (max-width:820px) {
+  html { scroll-snap-type: none !important; scrollbar-width: auto; }
+  html, body { background: #f4f4f4; }
+  .hud-bar, .hud-br, .dots, .hint, .rot { display: none !important; }
+  #deck .stage { height: auto; overflow: visible; background: #f4f4f4; border-bottom: 1px solid #05050826; scroll-snap-align: none; }
+  #deck .slide { position: relative; inset: auto; width: 100%; height: auto; margin: 0; transform: none !important; box-shadow: none; overflow: visible; }
+  #deck .slide-anim { position: relative; display: flex; flex-direction: column; gap: 24px; padding: 44px 20px 60px; }
+  #deck .slide-anim * { position: static !important; inset: auto !important; transform: none !important; opacity: 1 !important; visibility: visible !important; filter: none !important; clip-path: none !important; white-space: normal !important; max-width: 100%; }
+  #deck .slide-anim > * { width: auto !important; height: auto !important; margin: 0; }
+  #deck .slide-anim .hdr, #deck .slide-anim .ftr, .cover-kick, .cover-logo, .cover-studio, .cover-rule, .cover-pg, .tarr, .rule, .bl, .ccount, .cta-sig, .cta-studio, .up-arr { display: none !important; }
+  .kick { font-size: 11px; line-height: 1.5; }
+  .kick .n { display: none; }
+  #deck .cover-h1 { font-size: clamp(38px,9.8vw,70px); line-height: 1.02; letter-spacing: -.045em; }
+  #deck .cover-h1 .grade { display: block; font: 500 36px/1.2 var(--sans); margin-top: 16px; }
+  #deck .cover-sub { font-size: 36px; line-height: 1.1; letter-spacing: -.04em; }
+  #deck .cover-btn { min-height: 48px; align-self: start; display: inline-flex; padding: 16px 20px; }
+  #deck .h2, #deck .ptitle { font-size: clamp(29px,7.4vw,54px); line-height: 1.08; letter-spacing: -.035em; }
+  #deck .h2 .ln { margin: 0; }
+  #deck .hero, #deck .cbody, #deck .pintro { font-size: 17px; line-height: 1.5; }
+  .hero br, .cquote br, .pintro br, .vfoot br { display: none; }
+  #deck .band { display: grid; grid-template-columns: 1fr; border: 0; gap: 12px; }
+  #deck .band .cell { border: 1px solid var(--line); padding: 20px; gap: 10px; }
+  #deck .band .v { font-size: 38px; line-height: 1.1; }
+  #deck .band .l { font-size: 11px; line-height: 1.5; }
+  #deck .tbl, #deck .t5 { display: grid; gap: 16px; }
+  #deck .tbl .th, #deck .t5 .head { display: none; }
+  #deck .tbl .tr, #deck .t5 .row { display: grid; gap: 12px; height: auto; padding: 20px; border: 1px solid var(--line); }
+  #deck .tbl .tr > div, #deck .t5 .row > div { width: 100%; padding: 0; border: 0; font: 500 16px/1.4 var(--sans); display: flex; justify-content: space-between; text-align: right; gap: 16px; }
+  #deck [data-label]::before { content: attr(data-label); font-weight: 400; text-align: left; color: var(--mute); max-width: 60%; }
+  #deck .tbl .tr > div:first-child, #deck .t5 .row > div:first-child { text-align: left; font-size: 20px; margin-bottom: 8px; }
+  #deck .note { font: 400 16px/1.5 var(--sans); display: grid; gap: 16px; }
+  #deck .tasks, #deck .vars, #deck .trumps, #deck .pf { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  #deck :is(.task,.var,.trump,.pf-card) { width: 100% !important; height: auto; padding: 22px; }
+  #deck :is(.ttl,.vttl,.pf-ttl) { font-size: 26px; line-height: 1.15; letter-spacing: -.025em; margin-block: 16px; }
+  #deck :is(.dsc,.vlist,.tx,.ttx,.b2s,.pf-dsc,.pf-b,.pfb,.vfoot,.n05,.ntx) { font-size: 16px; line-height: 1.5; height: auto; width: auto; }
+  #deck .dsc p, #deck .vi p { display: inline; }
+  #deck .dsc p::after, #deck .vi p::after { content: " "; }
+  #deck :is(.tag,.vnote,.vlbl,.tlbl,.pf-lbl) { margin-top: 20px; font-size: 11px; line-height: 1.5; }
+  #deck .vlist { gap: 16px; margin-block: 20px; }
+  #deck .vnote { padding-top: 16px; border-top: 1px solid var(--line); }
+  #deck .chips, #deck .ctags { display: flex; flex-wrap: wrap; gap: 8px; }
+  #deck .stat { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  #deck .stat .box { width: auto; height: auto; padding: 24px; }
+  #deck .stat .sv { font-size: 36px; line-height: 1.2; margin-top: 12px; }
+  #deck .n05in { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  #deck .col { width: auto; }
+  #deck .nh { margin-bottom: 12px; }
+  #deck .upshot { display: none; }
+  #deck .cquote-wrap { padding-left: 18px; border-left: 2px solid var(--flare); }
+  #deck .cquote { font-size: 22px; line-height: 1.35; }
+  #deck .cgal { display: grid; grid-template-columns: 1fr; gap: 20px; width: 100%; }
+  #deck .cph { width: 100%; height: auto; margin: 0; grid-column: auto; grid-row: auto; }
+  #deck .cph img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+  #deck .cph figcaption { display: block; padding-block: 10px; font-size: 12px; background: transparent; color: var(--mute); }
+  #deck .pf-card { padding: 0 0 24px; overflow: hidden; }
+  #deck .pf-card .chrome { height: auto; min-height: 32px; }
+  #deck .shot { width: 100%; height: auto; aspect-ratio: 16/10; }
+  #deck .shot-img { width: 100%; height: 100%; }
+  #deck .shot img { width: 100%; height: 100%; object-fit: cover; }
+  #deck .pf-body { padding: 20px; width: auto; }
+  #deck .pf-link { display: block; font-size: 16px; margin-bottom: 20px; }
+  #deck .pf-b { display: grid; gap: 12px; margin-top: 20px; }
+  #deck .cta-l { font-size: clamp(26px,6.8vw,44px); line-height: 1.2; letter-spacing: -.03em; text-indent: 0; }
+  #deck .cta-clabel { margin-top: 24px; font-size: 12px; }
+  #deck .cta-link { display: block; font-size: 24px; line-height: 1.4; min-height: 44px; }
+}

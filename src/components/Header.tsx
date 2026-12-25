@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { NAV_ITEMS, scrollToSafe } from "../lib/nav";
 
 function Monogram({ className = "" }: { className?: string }) {
@@ -17,35 +16,7 @@ function Monogram({ className = "" }: { className?: string }) {
   );
 }
 
-function useClock() {
-  const [time, setTime] = useState("--:--:--");
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-      timeZone: "Europe/Berlin",
-    });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-  return time;
-}
-
 export default function Header({ theme }: { theme: "light" | "dark" }) {
-  const time = useClock();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const dark = theme === "dark";
 
   return (
@@ -53,11 +24,6 @@ export default function Header({ theme }: { theme: "light" | "dark" }) {
       className={[
         "fixed inset-x-0 top-0 z-[80] transition-colors duration-700 ease-pk",
         dark ? "text-paper" : "text-ink",
-        scrolled
-          ? dark
-            ? "border-b border-white/15"
-            : "border-b border-black/15"
-          : "border-b border-transparent",
       ].join(" ")}
     >
       <div className="gut flex h-[3.4rem] items-center justify-between gap-4">
@@ -68,10 +34,10 @@ export default function Header({ theme }: { theme: "light" | "dark" }) {
             scrollToSafe("#top");
           }}
           className="group flex items-center gap-[0.55rem]"
-          aria-label="Mark Azhusin — наверх"
+          aria-label="611studio — наверх"
         >
           <Monogram className="h-[1.15rem] w-[1.15rem]" />
-          <span className="label hidden sm:inline">611marco</span>
+          <span className="label hidden sm:inline">611studio</span>
         </a>
 
         <nav className="flex items-center gap-[1.4rem]">
@@ -84,19 +50,16 @@ export default function Header({ theme }: { theme: "light" | "dark" }) {
                     e.preventDefault();
                     scrollToSafe(item.target);
                   }}
-                  className="label group relative inline-block py-1 opacity-70 transition-opacity duration-500 ease-pk hover:opacity-100"
+                  className="label group relative inline-block py-1 opacity-60 transition-opacity duration-500 ease-pk hover:opacity-100"
                 >
                   <span className="relative">
                     {item.label}
-                    <span className="absolute -bottom-[3px] left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-pk group-hover:scale-x-100" />
+                    <span className="absolute -bottom-[3px] left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-pk group-hover:origin-left group-hover:scale-x-100" />
                   </span>
                 </a>
               </li>
             ))}
           </ul>
-
-          <span className="label hidden opacity-45 lg:inline">Berlin</span>
-          <span className="num text-[0.66rem] tracking-[0.1em] opacity-70">{time}</span>
 
           <a
             href="#contact"
@@ -104,14 +67,15 @@ export default function Header({ theme }: { theme: "light" | "dark" }) {
               e.preventDefault();
               scrollToSafe("#contact");
             }}
-            className={[
-              "label border px-[0.7rem] py-[0.4rem] transition-colors duration-500 ease-pk",
-              dark
-                ? "border-white/30 hover:bg-paper hover:text-ink"
-                : "border-black/30 hover:bg-ink hover:text-paper",
-            ].join(" ")}
+            className="label group inline-flex items-center gap-[0.45rem] py-1"
           >
-            Написать
+            <span className="relative">
+              Обсудить проект
+              <span className="absolute -bottom-[3px] left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-pk group-hover:origin-left group-hover:scale-x-100" />
+            </span>
+            <span className="transition-transform duration-500 ease-pk group-hover:translate-x-[3px]">
+              ↗
+            </span>
           </a>
         </nav>
       </div>
