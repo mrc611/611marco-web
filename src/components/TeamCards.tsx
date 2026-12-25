@@ -4,7 +4,25 @@ import mark from "../assets/team-mark-editorial.png";
 import vitaly from "../assets/team-vitaly-editorial.png";
 import "./team-cards.css";
 
-function Card({ name, photo }: { name: string; photo: string }) {
+// Interleaved 2 of 5: each pair encodes bars and spaces, with quiet zones.
+function Barcode({ serial }: { serial: string }) {
+  const digits = ["11221","21112","12112","22111","11212","21211","12211","11122","21121","12121"];
+  let widths = "1111";
+  for (let i = 0; i < serial.length; i += 2) {
+    const bars = digits[Number(serial[i])];
+    const spaces = digits[Number(serial[i + 1])];
+    for (let j = 0; j < 5; j++) widths += bars[j] + spaces[j];
+  }
+  let x = 10;
+  const stripes = [...(widths + "211")].map((width, i) => {
+    const start = x;
+    x += Number(width);
+    return i % 2 ? null : <rect key={i} x={start} width={width} height="16" />;
+  });
+  return <svg aria-hidden="true" viewBox={`0 0 ${x + 10} 16`} preserveAspectRatio="none">{stripes}</svg>;
+}
+
+function Card({ name, photo, serial }: { name: string; photo: string; serial: string }) {
   const anchor = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const cord = useRef<SVGGElement>(null);
@@ -104,6 +122,7 @@ function Card({ name, photo }: { name: string; photo: string }) {
         accumulator -= step;
       }
       if (card.current) card.current.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${angle}rad)`;
+      card.current?.style.setProperty("--shine", Math.max(-85, Math.min(85, angle * 95 + s.x * .45 + s.vx * .025)).toFixed(1) + "%");
       const path = nodes.reduce((d, node, i) => i === 0 ? "M0,0" : `${d} Q${nodes[i - 1].x},${nodes[i - 1].y} ${(nodes[i - 1].x + node.x) / 2},${(nodes[i - 1].y + node.y) / 2}`, "") + ` L${s.x},${s.y}`;
       paths.forEach((element) => element.setAttribute("d", path));
       const quiet = !s.dragging && Math.abs(s.x) + Math.abs(s.y - 220) +
@@ -155,8 +174,9 @@ function Card({ name, photo }: { name: string; photo: string }) {
         onLostPointerCapture={() => { state.current.dragging = false; }}>
         <span className="team-card__clip" aria-hidden="true" />
         <span className="team-card__slot" aria-hidden="true" />
-        <img src={photo} alt={name} draggable={false} />
+        <div className="badge-photo"><img src={photo} alt={name} loading="lazy" decoding="async" draggable={false} /></div>
         <p>{name}</p>
+        <div className="badge-code"><b>611</b><div><Barcode serial={serial} /><small>{serial}</small></div></div>
       </div>
     </div>
   );
@@ -165,8 +185,8 @@ function Card({ name, photo }: { name: string; photo: string }) {
 export default function TeamCards() {
   return <section className="team-section gut" aria-label="Команда">
     <div className="team-hangers">
-      <Card name="Виталий Корепанов" photo={vitaly} />
-      <Card name="Марк Ажусин" photo={mark} />
+      <Card serial="61102601" name="Виталий Корепанов" photo={vitaly} />
+      <Card serial="61102602" name="Марк Ажусин" photo={mark} />
     </div>
     <p className="team-hint">Потяните карточку и отпустите</p>
   </section>;

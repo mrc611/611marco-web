@@ -114,7 +114,7 @@ html.lenis body {
   z-index: 90;
   pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
-  opacity: 0.065;
+  opacity: 0.095;
   mix-blend-mode: overlay;
   animation: grain-shift 1s steps(1) infinite;
 }
