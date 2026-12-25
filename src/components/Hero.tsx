@@ -42,8 +42,7 @@ export default function Hero({ started }: { started: boolean }) {
         <div className="studio-hero__foot">
           <h1 id="hero-title" data-hero-sub>
             Студия, которая<br />
-            <span>находит уязвимости</span><br />
-            и делает <em>деньги</em>
+            делает <em>деньги</em>
           </h1>
           <div className="studio-hero__brief">
             <p data-hero-sub>Мы проектируем бренды, сайты и продукты. А перед этим — вскрываем бизнес: воронку, позиционирование, экономику. Никакой магии. Только рентген и инженерия.</p>

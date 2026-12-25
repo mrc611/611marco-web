@@ -41,6 +41,19 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
       }
     };
     const badge = card.current!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let tx = 0, ty = 0, lx = 0, ly = 0;
+    const aim = (event: globalThis.PointerEvent) => {
+      if (reduced.matches) return;
+      const rect = badge.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, 2 * (event.clientX - rect.left) / rect.width - 1));
+      ty = Math.max(-1, Math.min(1, 2 * (event.clientY - rect.top) / rect.height - 1));
+      wake();
+    };
+    const neutral = () => { tx = ty = 0; wake(); };
+    badge.addEventListener("pointermove", aim);
+    badge.addEventListener("pointerleave", neutral);
+    badge.addEventListener("lostpointercapture", neutral);
     badge.addEventListener("pointerdown", wake);
     let previous = performance.now();
     let accumulator = 0;
@@ -65,7 +78,11 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
     if (anchor.current) observer.observe(anchor.current);
     const tick = (now: number) => {
       frame = 0;
-      accumulator += Math.min((now - previous) / 1000, .05);
+      const dt = Math.min((now - previous) / 1000, .05);
+      accumulator += dt;
+      const follow = 1 - Math.exp(-16 * dt);
+      lx += (tx - lx) * follow;
+      ly += (ty - ly) * follow;
       previous = now;
       const s = state.current;
       while (accumulator >= step) {
@@ -121,18 +138,24 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
         }
         accumulator -= step;
       }
-      if (card.current) card.current.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${angle}rad)`;
-      card.current?.style.setProperty("--shine", Math.max(-85, Math.min(85, angle * 95 + s.x * .45 + s.vx * .025)).toFixed(1) + "%");
+      if (card.current) card.current.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${angle}rad) perspective(850px) rotateY(${lx * 14}deg) rotateX(${-ly * 9}deg)`;
+      badge.style.setProperty("--light-x", (50 + lx * 47).toFixed(1) + "%");
+      badge.style.setProperty("--light-y", (50 + ly * 47).toFixed(1) + "%");
+      card.current?.style.setProperty("--shine", Math.max(-85, Math.min(85, lx * 44 + angle * 95 + s.x * .45 + s.vx * .025)).toFixed(1) + "%");
       const path = nodes.reduce((d, node, i) => i === 0 ? "M0,0" : `${d} Q${nodes[i - 1].x},${nodes[i - 1].y} ${(nodes[i - 1].x + node.x) / 2},${(nodes[i - 1].y + node.y) / 2}`, "") + ` L${s.x},${s.y}`;
       paths.forEach((element) => element.setAttribute("d", path));
-      const quiet = !s.dragging && Math.abs(s.x) + Math.abs(s.y - 220) +
+      const quiet = Math.abs(tx - lx) + Math.abs(ty - ly) < .002 && !s.dragging && Math.abs(s.x) + Math.abs(s.y - 220) +
         Math.abs(s.vx) + Math.abs(s.vy) + 100 * Math.abs(angularVelocity) < .3;
       resting = quiet ? resting + 1 : 0;
       if (resting < 12) frame = requestAnimationFrame(tick);
     };
     const release = () => { state.current.dragging = false; };
     window.addEventListener("blur", release);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); badge.removeEventListener("pointerdown", wake); window.removeEventListener("blur", release); };
+    return () => {
+      badge.removeEventListener("pointermove", aim);
+      badge.removeEventListener("pointerleave", neutral);
+      badge.removeEventListener("lostpointercapture", neutral);
+      cancelAnimationFrame(frame); observer.disconnect(); badge.removeEventListener("pointerdown", wake); window.removeEventListener("blur", release); };
   }, [name]);
 
   const move = (event: PointerEvent<HTMLDivElement>) => {

@@ -37,10 +37,6 @@
   font-weight: 750;
   text-transform: uppercase;
 }
-.studio-hero h1 span { color: #bac4c4; }
-@supports (-webkit-text-stroke: 1px white) {
-  .studio-hero h1 span { color: transparent; -webkit-text-stroke: 1px #cdd3d2; }
-}
 .studio-hero em { color: var(--mint); font-style: normal; }
 .studio-hero__brief p {
   max-width: 44ch;
@@ -57,7 +53,4 @@
   .studio-hero__foot { grid-template-columns: 1fr; gap: 22px; }
   .studio-hero h1 { font-size: clamp(23px, 7.25vw, 52px); }
   .studio-hero__links { margin-top: 1rem; }
-}
-@media (forced-colors: active) {
-  .studio-hero h1 span { color: CanvasText; -webkit-text-stroke: 0; }
 }

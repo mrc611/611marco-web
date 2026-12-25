@@ -72,6 +72,20 @@ export default function RemainingSections() {
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
+      const title = root.current!.querySelector<HTMLElement>(".studio-contact h2")!;
+      const wave = root.current!.querySelector("feDisplacementMap")!;
+      const blur = root.current!.querySelector("feGaussianBlur")!;
+      const strength = window.innerWidth < 760 ? 22 : 56;
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: title, start: "top 98%", end: "top 62%", scrub: true,
+          onToggle: self => { title.style.filter = self.isActive ? "url(#contact-wave)" : ""; },
+          onRefresh: self => { title.style.filter = self.isActive ? "url(#contact-wave)" : ""; },
+        },
+      })
+        .fromTo(wave, { attr: { scale: strength } }, { attr: { scale: 0 }, ease: "power2.out" }, 0)
+        .fromTo(blur, { attr: { stdDeviation: 3 } }, { attr: { stdDeviation: 0 } }, 0)
+        .from(title, { opacity: .18, y: 24, ease: "power2.out" }, 0);
       const reveal = (selector: string, from: gsap.TweenVars) => {
         root.current!.querySelectorAll(selector).forEach(element => {
           gsap.from(element, { ...from, ease: "none", scrollTrigger: {
@@ -86,6 +100,7 @@ export default function RemainingSections() {
       root.current?.querySelectorAll("[data-reveal]").forEach(element => {
         gsap.from(element, { y: 36, opacity: 0, duration: .9, ease: "expo.out", scrollTrigger: { trigger: element, start: "top 92%", once: true } });
       });
+    return () => { title.style.filter = ""; };
     }, root);
     return () => media.revert();
   }, []);
@@ -125,7 +140,14 @@ export default function RemainingSections() {
         {[["48+", "проектов shipped"], ["7", "лет вскрываем рынки"], ["3.2×", "средний рост метрик"], ["12", "отраслей — от заводов до P2P"]].map(([value, label]) => <p key={label}><strong>{value}</strong><span>{label}</span></p>)}
       </div>
       <blockquote className="studio-testimonial" data-reveal><p>«611 — единственные, кто пришёл не с мудбордом, а с калькулятором. Сначала показали, где мы теряем деньги. Потом всё починили.»</p><cite>— CEO, промышленный холдинг · NDA</cite></blockquote>
-      <h2 data-reveal>Вскроем<span>?</span></h2>
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <defs><filter id="contact-wave" x="-10%" y="-40%" width="120%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency=".006 .032" numOctaves="1" seed="11" result="wave" />
+          <feDisplacementMap in="SourceGraphic" in2="wave" scale="0" xChannelSelector="R" yChannelSelector="G" />
+          <feGaussianBlur stdDeviation="0" />
+        </filter></defs>
+      </svg>
+      <h2>Вскроем<span>?</span></h2>
       <div className="contact-layout">
         <div className="studio-contacts"><a href="mailto:hello@611.su">hello@611.su ↗</a><a href="https://t.me/studio611" target="_blank" rel="noreferrer">@studio611 ↗</a></div>
         <Brief />

@@ -213,3 +213,7 @@ button {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+body { cursor: default; }
+a[href], button, summary, label:has(input[type=radio]) { cursor: pointer; }
+input:not([type=radio]), textarea, [contenteditable=true] { cursor: text; }
