@@ -106,44 +106,36 @@ html.lenis body {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- material: film grain over everything ---------- */
-.grain::after {
+/* Static lens falloff, plus a monochrome film tile moved in discrete steps. */
+.grain::before, .grain::after {
   content: "";
   position: fixed;
-  inset: -10px;
-  z-index: 90;
   pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
-  opacity: 0.095;
-  mix-blend-mode: overlay;
-  animation: grain-shift 1s steps(1) infinite;
+  z-index: 90;
 }
-
+.grain::before {
+  inset: 0;
+  background: radial-gradient(ellipse 80% 84% at 50% 46%, transparent 45%, rgb(0 0 0 / .14));
+}
+.grain::after {
+  inset: -32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2 0 0 0 -.73 2 0 0 0 -.73 2 0 0 0 -.73 0 0 0 0 1'/%3E%3C/filter%3E%3Cpath d='M0 0H192V192H0Z' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: .065;
+  animation: grain-shift .65s steps(1) infinite;
+}
 @keyframes grain-shift {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  20% {
-    transform: translate3d(-6px, 4px, 0);
-  }
-  40% {
-    transform: translate3d(4px, -6px, 0);
-  }
-  60% {
-    transform: translate3d(-3px, -3px, 0);
-  }
-  80% {
-    transform: translate3d(5px, 3px, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
+  0% { transform: translate3d(0,0,0); }
+  16% { transform: translate3d(-19px,8px,0); }
+  33% { transform: translate3d(8px,-27px,0); }
+  50% { transform: translate3d(-14px,-7px,0); }
+  66% { transform: translate3d(29px,11px,0); }
+  83% { transform: translate3d(-9px,25px,0); }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .grain::after {
-    animation: none;
-  }
+  .grain::after { animation: none; }
+}
+@media (forced-colors:active), print {
+  .grain::before, .grain::after { display:none; }
 }
 
 /* ---------- marquee ---------- */

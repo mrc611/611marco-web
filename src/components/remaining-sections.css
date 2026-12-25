@@ -6,18 +6,7 @@
 .remaining-sections em { color: #ff6831; font-style: normal; }
 .remaining-sections p { font-size: clamp(16px,1.2vw,22px); line-height: 1.55; max-width: 55ch; }
 .remaining-sections h3 { font-size: clamp(26px,3vw,52px); line-height: 1.05; letter-spacing: -.035em; font-weight: 500; }
-.service-stack { display: grid; gap: 20px; }
-.service-panel { position: sticky; top: 24px; padding: clamp(28px,5vw,80px); min-height: 360px; display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 32px; border: 1px solid #ffffff26; border-radius: 12px; background: #142220; }
-.service-panel:nth-child(2) { background: #1c2025; }
-.service-panel:nth-child(3) { background: #eae9e3; color: #141b19; }
-.service-panel:nth-child(4) { background: #2c1b16; }
-.service-panel ul { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
-.service-panel li { border: 1px solid currentColor; border-radius: 99px; padding: 7px 14px; font-size: 14px; }
 .studio-audit { border-top: 1px solid #ffffff26; }
-.vulnerability-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; }
-.vulnerability-grid article { padding-block: 32px; border-top: 1px solid #ffffff30; }
-.vulnerability-grid p { margin-block: 22px; color: #b6c1be; }
-.vulnerability-grid ul { display: grid; gap: 8px; color: #ff9468; }
 .business-scanner { margin-block: 90px; padding: clamp(24px,4vw,64px); background: #132722; border: 1px solid #b7fff955; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .business-scanner h3 { font-size: clamp(32px,4vw,64px); }
 .business-scanner p { margin-block: 24px; }
@@ -84,14 +73,13 @@
   .studio-results { grid-template-columns: 1fr 1fr; }
   .section-intro, .business-scanner, .contact-layout { grid-template-columns: 1fr; gap: 28px; }
   .section-intro { margin-bottom: 40px; }
-  .service-panel { grid-template-columns: 1fr; min-height: 0; top: 12px; }
-  .vulnerability-grid, .audit-process { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .audit-process { grid-template-columns: 1fr 1fr; gap: 24px; }
   .case-body { grid-template-columns: 1fr; gap: 24px; }
   .project-case__bottom { align-items: start; flex-direction: column; }
   .studio-contact h2 { margin-bottom: 44px; }
 }
 @media (max-width: 480px) {
-  .vulnerability-grid, .audit-process, .brief-fields { grid-template-columns: 1fr; }
+  .audit-process, .brief-fields { grid-template-columns: 1fr; }
 }
 .case-page { background: #eae9e3; color: #131a18; outline: none; }
 .case-page nav { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; padding-block:28px; border-block:1px solid #14201c44; }

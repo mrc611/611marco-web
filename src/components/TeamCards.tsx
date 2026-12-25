@@ -45,9 +45,12 @@ function Card({ name, photo, serial }: { name: string; photo: string; serial: st
     function render() {
       const { body, rotation, straps } = rig;
       badge.style.transform = `translate3d(${body.x}px,${body.y}px,0) rotate(${rotation.roll}rad) perspective(900px) rotateY(${rotation.yaw}deg) rotateX(${rotation.pitch}deg)`;
-      badge.style.setProperty("--light-x", (50 + lx * 47).toFixed(1) + "%");
-      badge.style.setProperty("--light-y", (50 + ly * 47).toFixed(1) + "%");
-      badge.style.setProperty("--shine", clamp(rotation.yaw * 1.6 + rotation.roll * 75, -78, 78).toFixed(1) + "%");
+      // A fixed softbox reflects across the laminate as the surface normal turns.
+      const tilt = rotation.yaw / 45;
+      badge.style.setProperty("--reflection-x", (17 - tilt * 86 + rotation.roll * 24).toFixed(1) + "%");
+      badge.style.setProperty("--reflection-y", (8 + rotation.pitch * 4).toFixed(1) + "%");
+      badge.style.setProperty("--rim", (Math.abs(tilt) * .22 + .18).toFixed(2));
+      badge.style.setProperty("--thickness", (-tilt * 3).toFixed(2) + "px");
       straps.forEach((strap, i) => {
         const d = strap.path();
         paths[2 * i].setAttribute("d", d);

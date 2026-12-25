@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { gsap } from "../lib/gsap";
-import { VULNERABILITIES, AUDIT_STEPS, QUIZ } from "../arena-data";
-import { SERVICES } from "../arena-services";
+import { AUDIT_STEPS, QUIZ } from "../arena-data";
+import { AuditCards, ServiceStack } from "./StudioCards";
 import "./remaining-sections.css";
 import ProjectScene from "./ProjectScene";
 
@@ -73,8 +73,8 @@ export default function RemainingSections() {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const title = root.current!.querySelector<HTMLElement>(".studio-contact h2")!;
-      const wave = root.current!.querySelector("feDisplacementMap")!;
-      const blur = root.current!.querySelector("feGaussianBlur")!;
+      const wave = root.current!.querySelector("#contact-wave feDisplacementMap")!;
+      const blur = root.current!.querySelector("#contact-wave feGaussianBlur")!;
       const strength = window.innerWidth < 760 ? 22 : 56;
       gsap.timeline({
         scrollTrigger: {
@@ -93,14 +93,13 @@ export default function RemainingSections() {
           } });
         });
       };
-      reveal(".service-panel", { scale: .93, rotation: -2 });
       reveal(".business-scanner", { clipPath: "inset(0 10% round 36px)" });
       reveal(".studio-work h2", { xPercent: -8, skewX: -10 });
       reveal(".studio-results strong", { rotationX: -80, transformOrigin: "bottom" });
       root.current?.querySelectorAll("[data-reveal]").forEach(element => {
         gsap.from(element, { y: 36, opacity: 0, duration: .9, ease: "expo.out", scrollTrigger: { trigger: element, start: "top 92%", once: true } });
       });
-    return () => { title.style.filter = ""; };
+      return () => { title.style.filter = ""; };
     }, root);
     return () => media.revert();
   }, []);
@@ -111,19 +110,14 @@ export default function RemainingSections() {
         <h2>Что мы<br /><span>умеем делать</span></h2>
         <p>Не «услуги списком», а четыре цеха одной фабрики. Каждый проект проходит минимум через два — поэтому бренд не расходится с сайтом, а продукт не молчит.</p>
       </header>
-      <div className="service-stack">{SERVICES.map(service => <article className="service-panel" key={service.title}>
-        <h3>{service.title}</h3><p>{service.desc}</p>
-        <ul>{service.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-      </article>)}</div>
+      <ServiceStack />
     </section>
     <section id="audit" className="studio-audit gut section-space">
       <header className="section-intro" data-reveal>
         <h2>Находим<br /><em>уязвимости.</em><br />Чиним в корне</h2>
         <p>Большинство студий рисуют поверх болезни. Мы сначала ставим диагноз: подключаемся к цифрам, допрашиваем воронку и показываем, где бизнес кровоточит деньгами. А потом — прорабатываем каждую уязвимость до результата в P&amp;L. Это и есть 611 / Аудит.</p>
       </header>
-      <div className="vulnerability-grid">{VULNERABILITIES.map(item => <article key={item.id} data-reveal>
-        <h3>{item.title}</h3><p>{item.desc}</p><ul>{item.symptoms.map(symptom => <li key={symptom}>{symptom}</li>)}</ul>
-      </article>)}</div>
+      <AuditCards />
       <div className="audit-numbers"><p><strong>23</strong> аудита за 12 мес</p><p><strong>×3.2</strong> средний рост</p></div>
       <Scanner />
       <div className="audit-process">{AUDIT_STEPS.map(step => <article key={step.n} data-reveal>
