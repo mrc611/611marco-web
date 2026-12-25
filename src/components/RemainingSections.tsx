@@ -7,6 +7,7 @@ import prime from "../../public/images/work-prime.jpg";
 import tract from "../../public/images/work-tract.jpg";
 import forma from "../../public/images/work-forma.jpg";
 import "./remaining-sections.css";
+import ProjectScene from "./ProjectScene";
 
 const IMAGES = { prime, tract, forma };
 
@@ -111,7 +112,8 @@ export default function RemainingSections() {
     </section>
     <section id="work" className="studio-work gut section-space">
       <header className="section-intro" data-reveal><h2>Запечатанные<br /><span>кейсы</span></h2></header>
-      {PROJECTS.map(project => <details className="project-case" key={project.id} onToggle={() => ScrollTrigger.refresh()}>
+      <ProjectScene />
+      {PROJECTS.map(project => <details id={"case-" + project.id} className="project-case" key={project.id} onToggle={() => ScrollTrigger.refresh()}>
         <summary><img src={IMAGES[project.id as keyof typeof IMAGES]} alt={project.title} loading="lazy" /><div><span className="label">{project.type}</span><h3>{project.title}</h3><p>{project.tagline}</p></div><span className="case-toggle" aria-hidden="true">+</span></summary>
         <div className="case-body"><div><h4>Задача</h4><p>{project.challenge}</p></div><div><h4>Решение</h4><p>{project.solution}</p></div><ul className="case-metrics">{project.metrics.map(metric => <li key={metric.label}><strong>{metric.value}{metric.suffix}</strong><span>{metric.label}</span></li>)}</ul><blockquote>«{project.quote}»</blockquote></div>
       </details>)}

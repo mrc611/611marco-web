@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import type { PointerEvent } from "react";
-import mark from "../assets/team-mark-black.png";
-import vitaly from "../assets/team-vitaly-black.png";
+import mark from "../assets/team-mark-editorial.png";
+import vitaly from "../assets/team-vitaly-editorial.png";
 import "./team-cards.css";
 
 function Card({ name, photo }: { name: string; photo: string }) {
