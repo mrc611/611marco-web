@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Bergauf — сайт, упаковка и реклама · Предложение студии 611</title>
+<meta name="description" content="Предложение студии 611 для Bergauf. Прототип сайта, поиск по 100 материалам, дизайн упаковки и интерактивный шоурум.">
+<meta property="og:title" content="Bergauf × 611. Сайт, упаковка и реклама">
+<meta property="og:description" content="Попробуйте подбор материалов, откройте форму дилера и соберите шоурум из материалов Bergauf.">
+<meta property="og:image" content="https://611.su/bergauf/assets/family.jpg">
+<meta property="og:url" content="https://611.su/bergauf/">
+<meta property="og:type" content="website">
+<style>@font-face{font-family:IT;src:url("./assets/inter.ttf") format('truetype');font-weight:100 900;font-display:swap}
+:root{--ink:#0b1014;--paper:#f4f5f2;--mint:#9dfce9;--sea:#003f59;--pad:4.3cqw}
+*{box-sizing:border-box}
+body{margin:0;background:#202327;color:var(--ink);font-family:IT,Arial,sans-serif;font-weight:480;-webkit-font-smoothing:antialiased}
+a,button,input{font:inherit;color:inherit}a{text-decoration:none}
+button{background:none;border:0;cursor:pointer;padding:0}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+p{font-size:1.87cqw;line-height:1.21;letter-spacing:-.022em;text-wrap:pretty}
+p+p{margin-top:1.1em}
+h1,h2,h3{font-weight:610;line-height:.96;letter-spacing:-.055em;text-wrap:balance}
+h1{font-size:8.25cqw;line-height:.9}
+h2{font-size:5.8cqw}
+em{font-style:normal;color:var(--mint)}
+main{width:min(100%,1640px);margin:auto;container-type:inline-size}
+section{background:var(--paper);height:56.25cqw;width:100%;position:relative;overflow:hidden;padding:3.35cqw var(--pad);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.dark{background:var(--ink);color:white}
+.split{padding:0;display:grid;grid-template-columns:50% 50%}
+.split>.photo{height:56.25cqw;width:100%;object-fit:cover}
+.copy{padding:3.35cqw var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.cover header,.top,.bottom,footer,.cta,.phonehead{display:flex;justify-content:space-between;align-items:center}
+.top,footer,.bottom,.meta,.tiny,.columns label,.results{font:500 1.02cqw/1.23 "SFMono-Regular","Menlo","Courier New",monospace;letter-spacing:.02em;text-transform:uppercase}
+.top b,.studio{font:760 1.7cqw/.85 IT,Arial,sans-serif;letter-spacing:-.065em}
+.studio{font-size:4.3cqw;letter-spacing:-.09em}
+.studio sup{font-size:.35em;margin-left:.18em;position:relative;top:-.5em;letter-spacing:0}
+.meta{text-align:right;color:var(--mint)}
+.cover .headline{padding-bottom:.8cqw}
+.cover p{margin-top:2.6cqw;max-width:37cqw;color:#d4d8d9;font-size:1.82cqw}
+.cover footer a{color:var(--mint)}
+footer,.bottom{font-size:.97cqw}
+.caption p{margin:1.65cqw 0 0;max-width:33cqw}
+.site-grid,.proof-grid{display:grid;grid-template-columns:34% 66%;align-items:center}
+.website{background:#e1ebe8}
+.website h2{font-size:5cqw}
+.website .caption p{max-width:26cqw;font-size:1.78cqw}
+.action,.source{display:inline-flex;align-items:center;gap:1.6cqw;border-radius:100px;background:var(--ink);color:white;padding:1.05cqw 1.35cqw;margin-top:2.15cqw;font-size:1.25cqw;font-weight:560}
+.monitor{background:white;border:.48cqw solid #1f2528;border-radius:1.5cqw;box-shadow:0 1.4cqw 2.4cqw #0b222c26;overflow:hidden;container-type:inline-size}
+.browser{height:4.7cqw;background:#f2f3f4;display:flex;align-items:center;padding:0 1.85cqw;gap:.55cqw;position:relative}
+.browser i{background:#c5cacc;width:.95cqw;height:.95cqw;border-radius:50%}
+.browser span{font-size:1.25cqw;position:absolute;left:50%;transform:translateX(-50%);color:#56636c}
+.page{background:#f5f5f1;position:relative;color:#00394f}
+.brandnav{display:flex;align-items:center;gap:3.5cqw;padding:2.3cqw 3.5cqw;font-size:1.83cqw;font-weight:560}
+.brandnav img{width:13cqw;margin-right:auto}
+.brandnav a{border:1px solid #b6c7c6;border-radius:8cqw;padding:1cqw 1.6cqw}
+.hero{display:grid;grid-template-columns:50% 50%;height:47.4cqw}
+.hero>div{padding:2.2cqw 4cqw}
+.hero>img{width:100%;height:47.4cqw;object-fit:cover}
+.tiny{font-size:1.4cqw}
+.hero h3{margin:2cqw 0 3cqw;font-size:7.9cqw;letter-spacing:-.06em;line-height:.9}
+.hero button{display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:2.15cqw;border-bottom:1px solid #c4d2d4;width:100%;padding:.95cqw 0}
+.page form{position:absolute;bottom:2.1cqw;left:10%;width:80%;display:flex;align-items:center;padding:.75cqw .95cqw .75cqw 2.8cqw;gap:2cqw;border-radius:10cqw;background:#0a1418;color:white;box-shadow:0 .65cqw 2cqw #10253337;font-size:2.05cqw}
+.page input{background:none;min-width:0;border:0;flex:1}
+.page input::placeholder{color:#eef3f4}
+.page form button:last-child{background:var(--mint);color:var(--ink);border-radius:5cqw;padding:1.1cqw 2.7cqw;font-weight:640}
+.print-only{display:none}
+.proof{background:#00394e}
+.proof-grid{grid-template-columns:53% 47%;height:43.5cqw}
+.proof .caption{align-self:center}
+.proof .caption p{max-width:39cqw;font-size:1.65cqw;color:#e9f0f2}
+.proof .source{border-radius:0;padding:0 0 .24cqw;border-bottom:1px solid #86d6c0;background:none;color:var(--mint);font-size:1.12cqw}
+.mobile-stage{display:grid;place-items:center;height:100%;position:relative;background:#94ecda;overflow:hidden}
+.mobile-stage:before,.mobile-stage:after{content:"";position:absolute;width:150%;height:42%;background:#71dcc7;transform:rotate(-26deg);top:8%;left:-20%;z-index:0}
+.mobile-stage:after{top:49%;background:#adfae8}
+.phone{position:relative;z-index:1;padding:1.6cqw 1.28cqw .8cqw;border:.5cqw solid #11171b;border-radius:2.5cqw;width:24.8cqw;box-shadow:.9cqw 1.5cqw 2.5cqw #12434340;background:#f6f7f5;color:var(--ink);font-size:1.12cqw}
+.phonehead{font-weight:590;font-size:1.21cqw}
+.phonehead img{width:6.7cqw}
+.search{background:#132126;width:100%;border-radius:6cqw;margin:1.7cqw 0;font-size:1.08cqw;color:white;display:flex;gap:.6cqw;align-items:center;text-align:left;padding:.89cqw}
+.search svg{width:1.05cqw;height:1.05cqw;color:var(--mint)}
+.results{font-size:.85cqw;letter-spacing:.02em;margin-bottom:.55cqw}
+.phone>a{display:flex;justify-content:space-between;gap:.5cqw;align-items:center;line-height:1.15;padding:.86cqw 0;border-bottom:1px solid #cbd6d8;font-weight:680;font-size:1.21cqw}
+.phone>a small{display:block;font-size:.96cqw;color:#50636a;font-weight:470;margin-top:.14cqw}
+.phone>a b{color:#004f6f;font-size:1cqw;font-weight:560}
+.homebar{width:7cqw;margin:1.6cqw auto 0;height:.3cqw;border-radius:50px;background:var(--ink)}
+.package{grid-template-columns:38% 62%}
+.package .photo{object-fit:contain;background:#e3e6e3;height:auto;align-self:center}
+.package .copy{padding-right:2.8cqw}
+.package h2{font-size:5.05cqw}
+.package .caption p{max-width:28cqw;font-size:1.72cqw}
+.package footer{font:490 1.18cqw/1.25 IT,Arial,sans-serif;text-transform:none;letter-spacing:0}
+.paint{background:#e5ebe9}
+.paint .photo{background:none}
+.key{margin-top:2.7cqw}
+.key a{display:flex;align-items:center;font-size:1.35cqw;line-height:1.1;font-weight:660;gap:.8cqw;border-top:1px solid #88999866;padding:1cqw 0}
+.key span{margin-left:auto;font-size:1.12cqw;font-weight:500}
+.key i{display:block;width:1cqw;height:1cqw;background:#29cdbd;border-radius:50%}
+.paint .key a+a i{background:#fb5145}
+.bags .key i{border-radius:0;background:#ff8424}
+.bags .key a+a i{background:var(--mint)}
+.bags{grid-template-columns:62% 38%}
+.bags .copy{grid-area:1/2/2/3;padding-left:3cqw;padding-right:var(--pad)}
+.bags .photo{grid-area:1/1/2/2}
+.bags h2{font-size:4.2cqw}
+.bags .caption p,.bags footer{color:#d6dcdd}
+.bags .key{margin-top:2.1cqw}
+.fleet{background:#ccc;color:white}
+.fleet img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.fleet:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#02182269,transparent 20%,transparent 72%,#03131bc7)}
+.fleet .top{color:white;text-shadow:0 1px 8px #0005}
+.truckfoot{display:flex;justify-content:space-between;align-items:end}
+.truckfoot h2{font-size:4.7cqw}
+.truckfoot p{font-size:1.5cqw;width:32cqw}
+.ads{background:#f2f2ef}
+.adintro{display:flex;justify-content:space-between;gap:3.4cqw;align-items:center}
+.adintro h2{font-size:4.35cqw;line-height:1.05}
+.adintro p{width:31.5cqw;font-size:1.48cqw}
+.gallery{display:grid;grid-template-columns:63% 1fr;gap:1.5cqw;height:35cqw}
+.outdoor>img{width:100%;height:35cqw;object-fit:cover}
+.digital{display:flex;flex-direction:column;justify-content:space-between}
+.ad-unit{display:grid;grid-template-columns:48% 52%;aspect-ratio:2/1;width:100%;color:white;background:var(--sea);container-type:inline-size;overflow:hidden}
+.ad-unit>div{height:50cqw;overflow:hidden;position:relative}
+.ad-unit>div:first-child{padding:3.8cqw 4.2cqw;display:flex;flex-direction:column;justify-content:space-between}
+.ad-unit>div:first-child img{width:14cqw;filter:brightness(0) invert()}
+.ad-unit strong{display:block;font-size:7.8cqw;font-weight:610;letter-spacing:-.045em;line-height:.91}
+.ad-unit small{font-size:2.8cqw;font-weight:600;letter-spacing:.04em}
+.ad-unit>div:nth-child(2)>img{width:100%;height:100%;object-fit:cover}
+.ad-unit .fleurshot>img[src]{width:100%;height:100%;object-fit:cover;transform:scale(1.48);transform-origin:94% 69%}
+.coral{background:#d6322a}
+.floor{background:#003e52}.floor small{color:var(--mint)}
+.close h2{font-size:7.5cqw}.close h2 span,.close label{color:var(--mint)}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:3.2cqw}
+.columns>div{border-top:1px solid #ffffff4a;padding-top:1.05cqw}
+.columns h3{margin:1.35cqw 0;font-size:2.72cqw;line-height:1.04;letter-spacing:-.035em}
+.columns p,.conditions{font-size:1.53cqw;line-height:1.27;color:#ccd0d2}
+.conditions{font-size:1.32cqw;color:#e2e7e7;max-width:76cqw}
+.cta{padding-top:2cqw;border-top:1px solid #ffffff4a}
+.cta strong{font-size:2.42cqw;font-weight:550;letter-spacing:-.028em}
+.cta p{font-size:1.32cqw;margin-top:.5cqw;color:#c5cfcf}
+.cta>div+div{display:flex;gap:.7cqw}
+.cta>div+div a{font-size:1.41cqw;padding:1.1cqw 1.5cqw;border-radius:50px;color:var(--ink);background:var(--mint);font-weight:570}
+.cta>div+div a+a{background:white}
+nav{position:fixed;bottom:14px;left:50%;display:flex;align-items:center;transform:translateX(-50%);padding:5px;background:#091115f7;color:white;border:1px solid #ffffff2c;box-shadow:0 5px 25px #0002;border-radius:32px;z-index:2}
+nav button,.bar button,.x{font-size:15px;padding:10px 13px;border-radius:32px;white-space:nowrap}
+nav .launch{background:var(--mint);color:var(--ink);font-weight:580}
+nav button:hover,.bar button:hover{background:#e3f6ed;color:#003c52}
+a:hover,button:hover{opacity:.81}
+dialog{border:none;border-radius:20px;padding:14px;width:min(96vw,480px);color:var(--ink)}
+dialog::backdrop{background:#061117cd}
+body:has(dialog[open]){overflow:hidden}
+#directory div button{display:block;text-align:left;padding:11px;width:100%;font-size:19px;border-top:1px solid #ddd}
+.x{float:right;margin-bottom:8px;background:#f1f1f1}
+#demo{width:min(96vw,1480px);height:94dvh;padding:0;max-height:none;border-radius:14px;overflow:hidden}
+#demo[open]{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;background:#0a171c;color:white;padding:8px 18px}
+.bar b{font-weight:540;font-size:14px}.bar button{font-size:14px;background:#263438}
+iframe{width:100%;border:0;flex:1;min-height:0}
+@media screen{
+ body{padding-bottom:78px}
+ section+section{margin-top:12px}
+}
+@media print{
+ @page{size:1440px 810px;margin:0}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .screen,dialog{display:none!important}.print-only{display:block}
+ .website .caption .lite{color:#35626b;font-size:1.32cqw}
+ main{width:1440px}
+ section{break-after:page;break-inside:avoid}
+ section:last-child{break-after:auto}
+ .page input::placeholder{color:white}
+}
+@media screen and (max-width:760px) {
+ section,.split,.bags{display:flex;flex-direction:column;height:auto;padding:25px 19px;gap:27px}
+ section+section{margin-top:5px}
+ .split{padding:0;gap:0}
+ .split .copy,.bags .copy{padding:25px 19px;gap:35px}
+ .split>.photo{height:auto;max-height:none}
+ .cover>.photo{height:98vw;object-position:50% 45%}
+ .cover p,.caption p,.website .caption p,.proof .caption p,.package .caption p,.truckfoot p,.adintro p,.columns p,.conditions{font-size:18px;max-width:100%;width:auto;line-height:1.3}
+ .caption p,.cover p{margin-top:16px}
+ .top,footer,.bottom,.meta,.columns label{font-size:10px}
+ .top b{font-size:18px}.studio{font-size:35px}
+ .top,.bottom,footer{gap:16px}.bottom span+span{text-align:right}
+ h1{font-size:15vw}.cover h1 br:nth-of-type(2){display:none}.cover h1 em:before{content:" "}
+ h2,.website h2,.package h2,.bags h2,.truckfoot h2,.adintro h2,.close h2{font-size:clamp(38px,10.5vw,58px);letter-spacing:-.046em}
+ .site-grid,.proof-grid,.columns,.cta,.truckfoot,.adintro,.gallery{display:flex;flex-direction:column;gap:24px;height:auto;align-items:stretch}
+ .caption br{display:none}.caption br:after{content:" "}
+ .caption h2 br{display:inline}
+ .action,.proof .source{margin-top:20px;font-size:15px}.action{padding:13px 18px;gap:16px}
+ .monitor{border-width:3px;border-radius:9px}
+ .mobile-stage{padding:28px 8px}
+ .phone{width:min(95%,335px);padding:16px 13px 7px;border-radius:29px;border-width:6px}
+ .phonehead{font-size:15px}.phonehead img{width:75px}
+ .search{margin:17px 0;padding:11px 8px;gap:5px;font-size:clamp(11px,3.4vw,15px)}.search svg{width:12px;height:12px;flex:none}
+ .phone>a{padding:10px 0;font-size:15px}.phone>a small,.phone>a b{font-size:12px}.results{font-size:11px}.homebar{margin-top:15px;width:85px;height:4px}
+ .package footer{font-size:14px}.key{margin-top:22px}.key a{font-size:15px;padding:12px 0;gap:8px}.key i{width:12px;height:12px}.key span{font-size:13px}
+ .fleet{background:#00394e}.fleet img{position:static;order:1;width:calc(100% + 38px);max-width:none;margin:0 -19px;z-index:auto}
+ .truckfoot{order:2;gap:13px}.fleet:before{display:none}
+ .outdoor img{height:auto}.digital{gap:14px}
+ .columns>div{padding-top:14px}.columns h3{font-size:28px;margin:13px 0}.columns h3 br{display:none}
+ .columns h3{white-space:normal}.columns p{font-size:17px}
+ .conditions{font-size:15px}.cta{padding:20px 0 0}.cta strong{font-size:26px;line-height:1.05}.cta p{font-size:16px;margin-top:12px}
+ .cta>div+div{gap:6px;flex-wrap:wrap}.cta>div+div a{padding:12px 14px;font-size:15px}
+ .bar{padding:8px}.bar b,.bar button{font-size:12px}
+ nav button{font-size:14px;padding:10px 11px}
+ .bottom,.top,.meta,.columns label{line-height:1.35}
+}
+.ad-unit .fleurshot>img[src]{object-position:97% 50%;transform:scale(1.15);transform-origin:62% 76%}
+
+[hidden]{display:none!important}
+.hero .dealer{font-weight:660;color:#015372;border:none;background:#a1f1e1;border-radius:3cqw;padding-inline:1.4cqw;margin-top:.55cqw}
+.hero>div{padding-top:1.35cqw}
+.hero h3{margin:1.4cqw 0 1.5cqw}
+.hero button{padding-block:.73cqw}
+.partner{background:#9cebd8}
+.leadgrid{display:grid;grid-template-columns:52% 43%;justify-content:space-between;align-items:center}
+.partner h2{font-size:5.4cqw}
+.partner .caption p{max-width:41cqw;font-size:1.69cqw}
+.partner .source{border-radius:0;border-bottom:1px solid currentColor;padding:0 0 .2cqw;background:none;color:#073747;font-size:1.15cqw}
+.leadcard{padding:2.1cqw 2.5cqw;border-radius:1.7cqw;background:#fafbf9;box-shadow:0 1.2cqw 4cqw #07586926}
+.leadhead{display:flex;align-items:center;justify-content:space-between}
+.leadhead img{width:7.2cqw}.leadhead span{font-size:1.1cqw;color:#4b666c}
+.leadcard h3{font-size:2.75cqw;margin:1.45cqw 0 .75cqw}
+.leadcard p{font-size:1.31cqw;color:#3c5965;max-width:30cqw;margin-bottom:1cqw}
+.leadcard label{display:block;color:#315464;font-size:1.02cqw;margin-top:.63cqw}
+.leadcard input{display:block;color:var(--ink);font-size:1.31cqw;padding:.75cqw .85cqw;border:1px solid #d8e3de;border-radius:.66cqw;width:100%;margin:.25cqw 0;background:white}
+.leadcard button{display:flex;justify-content:space-between;font-size:1.35cqw;background:#004c66;color:white;border-radius:5cqw;width:100%;padding:1cqw 1.48cqw;margin-top:1.3cqw}
+.leadcard small{display:block;font-size:.93cqw;color:#47616b;margin-top:1cqw}
+#thanks{padding:4.1cqw 0}
+#thanks b{display:grid;place-items:center;background:#9cebd8;width:5cqw;height:5cqw;color:#08434a;border-radius:50%;font-size:2.6cqw}
+.bags .material-photo{position:relative;grid-area:1/1/2/2;overflow:hidden;align-self:center}
+.bags .material-photo .photo{width:100%}
+.spread-effect{position:absolute;bottom:0;left:0;height:40%;width:100%;visibility:hidden;transform:rotate(-12deg) scale(1.22);pointer-events:none}
+.rakes,.bed>div{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,#168f84 0,#62edcf 3px,#b2fff0 5px,#82edd7 6px,#269588 9px,#1c7b71 11px)}
+.rakes{top:37%;bottom:10%;border-radius:1cqw}
+.travel{position:absolute;width:38%;bottom:2%}
+.travel svg{transform:rotate(-59deg)}
+.blade{display:block;filter:drop-shadow(1px 4px 3px #0b172b3b);width:100%;overflow:visible}
+.game{background:#f6f6f3;color:#102831}
+.build-layout{display:grid;grid-template-columns:58% 39%;justify-content:space-between;align-items:center;min-width:0}
+.site-model{height:42.5cqw;position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate;--ground:#dbebe8;background:var(--ground)}
+.site-model:active{cursor:grabbing}
+.scene{position:absolute;width:100%;aspect-ratio:96/70;left:0;top:47%;transform:translateY(-50%);pointer-events:none}
+.scene>*{position:absolute;inset:0;width:100%;height:100%}
+#pavilion{visibility:hidden}
+.ready #pavilion{visibility:visible}
+.ready .scene img{visibility:hidden}
+.model-header{position:absolute;top:1.1cqw;left:1.6cqw;right:1.6cqw;display:flex;justify-content:space-between;align-items:center;color:#20424b;font:600 1.05cqw/1 monospace}
+.model-header button{border-radius:30px;font:560 1.06cqw IT;padding:.54cqw .9cqw;background:#ffffffb0}
+#undo{font-size:1.22cqw;margin-right:.42cqw}
+.game button:disabled{cursor:default;opacity:.49}
+#swipe{position:absolute;bottom:1.15cqw;left:6%;width:88%;height:5.2cqw;display:flex;align-items:center}
+.bed{position:absolute;left:3%;right:3%;bottom:.25cqw;background:#ffffffbe;overflow:hidden;height:3.22cqw;border-radius:50px;display:grid;place-items:center}
+.bed>div{transform:scaleX(0)}
+#track-label{color:#134756;font-size:1.27cqw;letter-spacing:-.015em;font-weight:550;padding-left:3cqw}
+.tool{position:absolute;bottom:0;width:7.82cqw;transform-origin:50% 76%}
+.tool svg{transform:rotate(-30deg)}
+#orbit{position:absolute;bottom:1.2cqw;width:100%;text-align:center;font-size:1.23cqw}
+.completed #swipe{display:none}
+.build-panel h2{font-size:5cqw}
+#progress{display:flex;gap:.38cqw;padding:2.15cqw 0 .45cqw}
+#progress span{position:relative;background:#cfdbd8;height:.46cqw;flex:1;border-radius:4px}
+#progress span:before{content:'';position:absolute;inset:0;border-radius:inherit;background:#00726c;transform:scaleX(var(--part,0));transform-origin:left}
+.material{display:grid;grid-template-columns:25% 1fr;gap:1.12cqw;align-items:center;min-height:12.3cqw}
+.material img{width:100%;height:8.5cqw;object-fit:contain;filter:drop-shadow(0 5px 4px #0a18222b)}
+.material span,.kicker{display:block;font-size:1.17cqw;color:#265f66}
+.material strong{display:block;font-size:2.03cqw;line-height:1.08;letter-spacing:-.036em;margin:.38cqw 0}
+.material p{font-size:1.34cqw}
+.commands,.social{display:flex;align-items:center;gap:.55cqw}
+.commands button,.talk{border-radius:50px;display:inline-flex;align-items:center;justify-content:center;padding:1.07cqw 1.41cqw;font-size:1.31cqw;font-weight:590;background:#dce6e4;color:#072733;white-space:nowrap}
+.commands button:first-child,.talk{background:var(--ink);color:var(--mint);flex:1}
+.direct{display:inline-block;font-size:1.1cqw;margin-top:1.5cqw;color:#31515a;text-decoration:underline;text-underline-offset:.22em}
+.finish h2{margin:1.3cqw 0 1.8cqw}
+.finish p{font-size:1.65cqw;line-height:1.3}
+.finish .talk{margin:1.8cqw 0;font-size:1.52cqw}
+.social{gap:1.8cqw;font-size:1.31cqw}
+.social a{text-decoration:underline;text-underline-offset:.2em}
+#buildShortcut{background:var(--mint);color:var(--ink);font-weight:600;padding-inline:16px}
+#buildShortcut:hover{background:white;color:#103646}
+@media screen and (max-width:760px){
+ .leadgrid,.build-layout{display:flex;gap:20px;flex-direction:column;align-items:stretch}
+ .partner h2,.build-panel h2{font-size:clamp(34px,9vw,50px)}
+ .partner .caption p{font-size:17px;max-width:100%}
+ .partner .source{font-size:14px;margin-top:16px}
+ .leadcard{padding:20px;border-radius:18px}
+ .leadhead img{width:76px}.leadhead span{font-size:13px}
+ .leadcard h3{font-size:29px;margin:23px 0 10px}
+ .leadcard p{font-size:16px;max-width:none;margin-bottom:18px}
+ .leadcard label{font-size:13px;margin:10px 0}
+ .leadcard input{font-size:16px;margin-top:5px;padding:10px;border-radius:8px}
+ .leadcard button{font-size:16px;margin:18px 0 10px;padding:12px 16px}
+ .leadcard small{font-size:12px}#thanks b{width:50px;height:50px;font-size:24px}
+ .game{gap:15px}.site-model{height:82vw;max-height:545px}
+ .model-header{left:10px;right:10px;top:10px;font-size:13px}
+ .model-header button{font-size:12px;padding:6px 10px}#undo{font-size:14px}
+ .scene{top:48%}
+ #swipe{bottom:6px;width:96%;left:2%;height:48px}
+ .bed{height:31px;bottom:2px}.tool{width:61px;max-width:19%}
+ #track-label{font-size:clamp(11px,3.2vw,15px);padding-left:25px}
+ #orbit{font-size:13px;bottom:12px}
+ .build-panel h2 br{display:none}.build-panel h2{font-size:clamp(26px,7vw,39px)}
+ .build-panel h2 span{margin-left:.2em}
+ .material{min-height:100px;grid-template-columns:21% 1fr;gap:12px;padding:8px 0}
+ .material img{height:80px}.material span,.kicker{font-size:13px}
+ .material strong{font-size:20px;margin:4px 0}.material p{font-size:15px}
+ #progress{gap:3px;padding:15px 0 0}#progress span{height:5px}
+ .commands{gap:5px}.commands button,.talk{padding:13px 11px;font-size:clamp(12px,3.4vw,16px)}
+ .direct,.social{font-size:14px;margin-top:16px}
+ .finish p,.finish .talk{font-size:17px;margin:13px 0}.social{gap:17px;margin-top:6px}
+ .finish h2{margin-top:10px}
+ nav button{padding:10px 8px;font-size:13px}
+ .game .bottom{font-size:9px}
+}
+@media screen and (max-width:370px){
+ nav button{font-size:12px;padding:10px 6px}
+ .game{padding-inline:12px}
+}
+@media print{
+ #finish[hidden],#leadform[hidden]{display:block!important}
+ #thanks,.scene>*:not(.model-end),#orbit{display:none!important}
+ .scene img.model-end{display:block!important;visibility:visible!important}
+ .scene{top:50%}
+ .spread-effect{display:none!important}
+ .cover .photo,.paint .photo{clip-path:none!important}
+ .game .bottom .print-only{max-width:32%;text-align:right}
+}
+.paint .key a i,.paint .key a+a i{background:#ef493d}
+.bags .key a i,.bags .key a+a i{background:#35d7ba}
+.package footer{justify-content:flex-start;gap:1.5cqw}
+.package footer img{width:9cqw}
+.paint h2{font-size:3.95cqw}
+.bags .key span{font-size:1.01cqw}
+.ad-unit .fleurshot>img[src]{object-position:100% center;transform:scale(1.29);transform-origin:100% 51%}
+@media screen and (max-width:760px){.package footer{gap:18px}.package footer img{width:94px}.paint h2{font-size:clamp(33px,8.9vw,56px)}.bags .key span{font-size:12px}}
+@media screen and (max-width:380px){nav.screen button{padding:9px 6px;font-size:12px}}
+
+#client-nav{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;background:#10181d;padding:8px 12px;position:sticky;top:0;z-index:12;color:#e3e9ed;font:500 14px/1.2 IT,Arial,sans-serif;letter-spacing:0}
+#client-nav a{display:flex;align-items:center;min-height:36px;border-radius:50px;padding:7px 15px;color:inherit;text-decoration:none;white-space:nowrap}
+#client-nav a:hover{background:#263a44;color:white;opacity:1}
+#client-nav [aria-current=page]{color:#052f37;background:#9dfce9;font-weight:650}
+#client-nav b{margin-right:auto;letter-spacing:-.04em;font-size:20px}
+#client-nav a:last-child{margin-left:auto;font-size:13px;background:#ffffff14}
+html{scroll-padding-top:52px}
+@media screen and (max-width:600px){#client-nav{font-size:12.5px;gap:0;padding:6px 5px}#client-nav a{padding:6px 10px}#client-nav b{display:none}#client-nav a:last-child{font-size:12px}html{scroll-padding-top:48px}}
+@media screen and (max-width:369px){#client-nav a{padding-inline:7px}#client-nav{font-size:12px}}
+@media print{#client-nav{display:none!important}html{scroll-padding-top:0}}
+
+</style></head><body>
+<div id="client-nav" role="navigation" aria-label="Материалы Bergauf"><b>611®</b><a href="/bergauf/" aria-current="page">КП</a><a href="/bergauf/prototype/">Прототип сайта</a><a href="/bergauf/catalog/">Каталог</a><a href="/bergauf/611-Bergauf.pdf" download>PDF ↓</a></div>
+<main>
+<section class="cover dark split" id="s1" data-link="Начало">
+ <div class="copy">
+  <header><a class="studio" href="https://611.su/">611<sup>®</sup></a><span class="meta">Коммерческое<br>предложение</span></header>
+  <div class="headline"><h1>Bergauf<br>с первого<br><em>взгляда.</em></h1>
+  <p>Предлагаем обновить сайт, упаковку и&nbsp;рекламу, чтобы покупатель узнавал нужный материал и&nbsp;на&nbsp;экране, и&nbsp;на&nbsp;полке.</p></div>
+  <footer><a href="https://611.su/">611.su ↗</a><span>Студия дизайна и разработки</span></footer>
+ </div>
+ <img class="photo" src="./assets/family.jpg" alt="Концепция упаковки Bergauf для KERAMIK PRO и FLEUR">
+</section>
+<section class="website" id="s2" data-link="Сайт">
+ <div class="top"><span><b>611®</b>　 /　Сайт Bergauf</span><span>02 / 10</span></div>
+ <div class="site-grid">
+  <div class="caption">
+   <h2>Что будем<br>делать?</h2>
+   <p>С этого вопроса начнётся новый сайт Bergauf.</p>
+   <p>Мастер выбирает работу или вводит «клей для ванной». Тут же можно сравнить смеси, рассчитать расход и&nbsp;найти магазин.</p>
+   <button class="action screen" onclick="openPrototype()">Открыть прототип сайта <span>↗</span></button>
+   <p class="print-only lite"><a href="/bergauf/prototype/">Прототип сайта ↗</a>　<a href="/bergauf/catalog/">Каталог ↗</a></p>
+  </div>
+  <div class="monitor">
+   <div class="browser"><i></i><i></i><i></i><span>bergauf.ru</span></div>
+   <div class="page">
+    <div class="brandnav"><img src="./assets/bergauf.svg" alt="Bergauf"><button onclick="catalog()">Материалы</button><button onclick="catalog('','services')">Сервисы</button><a href="https://bergauf.ru/buying/">Где купить ↗</a></div>
+    <div class="hero">
+     <div><div class="tiny">Подбор материала</div><h3>Что будем<br>делать?</h3>
+      <button onclick="catalog('клей для плитки')">Уложить плитку <span>↗</span></button>
+      <button onclick="catalog('полы')">Выровнять пол <span>↗</span></button>
+      <button onclick="catalog('краска')">Покрасить стены <span>↗</span></button>
+      <button class="dealer" onclick="openLead()">Стать дилером <span>→</span></button>
+     </div>
+     <img src="./assets/texture.jpg" alt="Работа с плиточным клеем">
+    </div>
+    <form id="website-search"><button type="button" onclick="catalog()" aria-label="Каталог">☰</button><input type="search" placeholder="Клей для ванной" aria-label="Поиск по материалам"><button type="submit">Найти →</button></form>
+   </div>
+  </div>
+ </div>
+ <div class="bottom"><span>Концепция главной страницы</span><span>01　/　Подбор материала</span></div>
+</section>
+<section class="partner" id="s-partner" data-link="Заявка">
+ <div class="top"><span><b>611®</b>　 /　Стать дилером</span><span>03 / 10</span></div>
+ <div class="leadgrid">
+  <div class="caption">
+   <h2>Одна кнопка.<br>Сразу форма.</h2>
+   <p>Мы нажали «Оставить заявку» и «Стать дилером». Оба раза страница вернула нас к&nbsp;тексту о&nbsp;сотрудничестве. Форма не появилась.</p>
+   <p>Предлагаем на каждой такой кнопке открывать короткую форму. После отправки объясним, кто свяжется с&nbsp;партнёром и&nbsp;зачем.</p>
+   <a class="source" href="https://bergauf.ru/partners/">Страница для партнёров ↗</a>
+  </div>
+  <div class="leadcard">
+   <div class="leadhead"><img src="./assets/bergauf.svg" alt="Bergauf"><span>Пример формы</span></div>
+   <form id="leadform" autocomplete="off">
+    <h3>Стать дилером</h3>
+    <p>Менеджер вашего региона позвонит и&nbsp;расскажет об условиях поставки.</p>
+    <label>Имя<input id="dealerName" type="text" required maxlength="48" pattern=".*\S.*" value="Алексей"></label>
+    <label>Телефон<input id="dealerTel" type="tel" required maxlength="24" value="+7 000 000-00-00"></label>
+    <label>Город<input id="dealerTown" type="text" required maxlength="60" pattern=".*\S.*" value="Екатеринбург"></label>
+    <button type="submit">Оставить заявку <span>→</span></button>
+   </form>
+   <div id="thanks" hidden aria-live="polite">
+    <b>✓</b><h3>Заявка принята</h3>
+    <p>Региональный менеджер свяжется с вами по указанному телефону. Подготовьте вопросы о поставках и ассортименте.</p>
+    <button type="button" id="again">Посмотреть форму ещё раз ↺</button>
+   </div>
+   <small>Демонстрация. Данные не сохраняются и не отправляются.</small>
+  </div>
+ </div>
+ <div class="bottom"><span>Проверено на компьютере и телефоне</span><span>27.12.2026</span></div>
+</section>
+
+<section class="proof dark" id="s3" data-link="Дилерам">
+ <div class="top"><span><b>611®</b>　 /　Сервис для дилеров</span><span>04 / 10</span></div>
+ <div class="proof-grid">
+  <div class="caption">
+   <h2>Документ<br>по <em>одному<br>запросу.</em></h2>
+   <p>Мы ввели «KERAMIK декларация Невьянск» на&nbsp;сайте Bergauf. Поиск не показал карточек, хотя документы есть.</p>
+   <p>В нашем прототипе по тому же запросу видны пять вариантов смеси. Продавец выбирает смесь и&nbsp;получает готовый ответ со&nbsp;ссылкой.</p>
+   <a class="source" href="https://bergauf.ru/search/?keyword=KERAMIK+%D0%B4%D0%B5%D0%BA%D0%BB%D0%B0%D1%80%D0%B0%D1%86%D0%B8%D1%8F+%D0%9D%D0%B5%D0%B2%D1%8C%D1%8F%D0%BD%D1%81%D0%BA">Поиск Bergauf от 27.12.2026 ↗</a>
+  </div>
+  <div class="mobile-stage">
+   <div class="phone">
+    <div class="phonehead"><img alt="Bergauf" src="./assets/bergauf.svg"><span>Документы</span></div>
+    <button class="search" onclick="catalog('KERAMIK декларация Невьянск','files')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg> KERAMIK декларация Невьянск</button>
+    <div class="results">Найдено 5 документов</div>
+    <a target="_blank" rel="noopener" href="https://bergauf.ru/files/upload/2017/03/34386-25-BN-Bergauf-Keramik-Kley-dlya-keramicheskoy-plitki.pdf"><div>KERAMIK<small>Декларация · Невьянск</small></div><b>PDF ↗</b></a><a target="_blank" rel="noopener" href="https://bergauf.ru/files/upload/2021/01/34391-25-Bergauf-Keramik-Plus-usilennyiy-plitochnyiy-kley-BN.pdf"><div>KERAMIK PLUS<small>Декларация · Невьянск</small></div><b>PDF ↗</b></a><a target="_blank" rel="noopener" href="https://bergauf.ru/files/upload/2017/04/39120-24-BN-Bergauf-Keramik-Pro-S1-Usilennyiy-kley.pdf"><div>KERAMIK PRO<small>Декларация · Невьянск</small></div><b>PDF ↗</b></a><a target="_blank" rel="noopener" href="https://bergauf.ru/files/upload/2017/04/58147-20.pdf"><div>KERAMIK PROFI<small>Декларация · Невьянск</small></div><b>PDF ↗</b></a><a target="_blank" rel="noopener" href="https://bergauf.ru/files/upload/2017/04/39120-24-BN-Bergauf-Keramik-Termo-Termostoykiy-kley.pdf"><div>KERAMIK TERMO<small>Декларация · Невьянск</small></div><b>PDF ↗</b></a>
+    <div class="homebar"></div>
+   </div>
+  </div>
+ </div>
+ <div class="bottom"><span>Поиск по товару и заводу</span><span>02　/　Ответ покупателю</span></div>
+</section>
+<section class="package paint split" id="s4" data-link="Краски">
+ <div class="copy">
+  <div class="top"><span><b>611®</b>　 /　Краски</span><span>05 / 10</span></div>
+  <div class="caption">
+   <h2>Одна категория.<br>Один цвет.</h2>
+   <p>Когда вёдра и цвета разные, на полке трудно узнать серию. Для интерьерных красок предлагаем одну форму ведра, коралловую крышку и&nbsp;мазок на этикетке.</p>
+   <div class="key"><a href="https://bergauf.ru/products/allure/"><i></i> ALLURE <span>Без запаха ↗</span></a><a href="https://bergauf.ru/products/fleur/"><i></i> FLEUR <span>Для влажной уборки ↗</span></a></div>
+  </div>
+  <footer><img src="./assets/bergauf.svg" alt="Bergauf"><span>Вёдра 9 л<br>Единый размер логотипа</span></footer>
+ </div>
+ <img class="photo" src="./assets/paint.jpg" alt="Новый дизайн девятилитровых вёдер ALLURE и FLEUR">
+</section>
+<section class="package bags split dark" id="s5" data-link="Смеси">
+ <div class="copy">
+  <div class="top"><span><b>611®</b>　 /　Плиточные клеи</span><span>06 / 10</span></div>
+  <div class="caption"><h2>Одна линейка<br><em>клеёв.</em></h2>
+   <p>Мятная полоса объединяет плиточные клеи. На всех мешках логотип одного размера и&nbsp;на одной высоте. Отличаются название и&nbsp;назначение.</p>
+   <div class="key"><a href="https://bergauf.ru/products/keramik/"><i></i> KERAMIK <span>Для керамической плитки ↗</span></a><a href="https://bergauf.ru/products/keramik-pro/"><i></i> KERAMIK PRO <span>Для тёплого пола ↗</span></a></div>
+  </div>
+  <footer><img src="./assets/white.svg" alt="Bergauf"><span>Мешки 25 кг<br>Единый размер логотипа</span></footer>
+ </div>
+ <div class="material-photo"><img class="photo" src="./assets/bags.jpg" alt="Два варианта мешков плиточного клея по 25 килограммов"></div>
+</section>
+<section class="fleet" id="s6" data-link="Транспорт">
+ <img src="./assets/truck.jpg" alt="Предлагаемое оформление полуприцепа Bergauf">
+ <div class="top"><span><b>611®</b>　 /　Оформление транспорта</span><span>07 / 10</span></div>
+ <div class="truckfoot"><h2>Узнать в движении.</h2><p>На борту оставим крупный логотип и&nbsp;рельефный мазок с&nbsp;упаковки. Их видно даже за несколько секунд.</p></div>
+</section>
+<section class="ads" id="s7" data-link="Баннеры">
+ <div class="top"><span><b>611®</b>　 /　Баннеры</span><span>08 / 10</span></div>
+ <div class="adintro"><h2>Баннеры для дилеров</h2><p>В магазине показываем, чем полезен материал. С сайта дилера ведём прямо в карточку товара.</p></div>
+ <div class="gallery">
+  <div class="outdoor"><img src="./assets/billboard.jpg" alt="Фасад магазина с баннером FLEUR. Стены можно мыть."></div>
+  <div class="digital">
+    <a class="ad-unit coral" id="fleur" href="https://bergauf.ru/products/fleur/">
+     <div><img src="./assets/bergauf.svg" alt="Bergauf"><strong>Стены<br>можно<br>мыть.</strong><small>FLEUR　 ↗</small></div>
+     <div class="fleurshot"><img src="./assets/paint.jpg" alt="Ведро FLEUR"></div>
+    </a>
+    <a class="ad-unit floor" id="pro" href="https://bergauf.ru/products/keramik-pro/">
+     <div><img src="./assets/bergauf.svg" alt="Bergauf"><strong>Плитка<br>на тёплый<br>пол?</strong><small>KERAMIK PRO　 ↗</small></div>
+     <div><img src="./assets/texture.jpg" alt="Нанесение плиточного клея"></div>
+    </a>
+  </div>
+ </div>
+ <div class="bottom"><span>Фасад магазина</span><span>Реклама для сайтов дилеров</span></div>
+</section>
+<section class="close dark" id="s8" data-link="Предложение">
+ <div class="top"><span><b>611®</b>　 /　Предложение для Bergauf</span><span>09 / 10</span></div>
+ <h2>С чего начнём<span>?</span></h2>
+ <div class="columns">
+  <div><label>01　/　Задача</label><h3>Поговорим <br>с дилерами</h3><p>Возьмём десять вопросов покупателей. Посмотрим, где продавцу приходится искать ответ вручную.</p></div>
+  <div><label>02　/　Прототип</label><h3>Проверим поиск <br>на 16 клеях</h3><p>Замерим время поиска документа. Проверим, как будущий дилер подаёт заявку и кто получает её в отделе продаж.</p></div>
+  <div><label>03　/　Дизайн</label><h3>Утвердим правила<br> упаковки</h3><p>Каждой категории дадим свой цвет, схожим составам — одну форму тары. По развёрткам зададим единую ширину логотипа Bergauf и отступы в миллиметрах.</p></div>
+ </div>
+ <div class="conditions">За 4 недели предлагаем подготовить прототип и макеты двух вёдер, двух мешков, фуры и трёх баннеров. Смету пришлём после встречи. Внедрение и подготовку к печати оценим отдельно.</div>
+ <div class="cta"><div><strong>Покажем прототип за 20 минут.</strong><p>Марк Ажусин　/　<a href="https://611.su/">611.su ↗</a></p></div><div><a href="mailto:hello@611.su">hello@611.su ↗</a><a href="https://t.me/studio611">Telegram ↗</a></div></div>
+</section>
+<section class="game" id="s-build" data-link="Стройка">
+ <div class="top"><span><b>611®</b>　 /　Шоурум Bergauf</span><span>10 / 10</span></div>
+ <div class="build-layout">
+  <div class="site-model" id="model">
+    <div class="scene">
+     <img id="fallback" src="./assets/stage-00.jpg" alt="Площадка под шоурум" draggable="false">
+     <img id="layer" alt="" draggable="false">
+     <canvas id="pavilion" aria-label="Модель шоурума Bergauf" role="img"></canvas>
+     <img class="print-only model-end" src="./assets/stage-14.jpg" alt="Готовая модель шоурума Bergauf">
+    </div>
+    <div class="model-header screen">
+      <span id="counter">01 / 14</span>
+      <div><button type="button" id="undo" aria-label="Отменить последний этап" title="Шаг назад">↶</button><button type="button" id="rebuild" title="Начать заново">Сначала</button></div>
+    </div>
+    <div class="screen track" id="swipe">
+      <div class="bed"><div id="mortar"></div><span id="track-label">Потяните шпатель вправо　→</span></div>
+      <div class="tool" id="handle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 148" class="blade" aria-hidden="true">
+<defs>
+ <linearGradient id="metalID" x1="0" y1=".2" x2="1" y2=".72"><stop stop-color="#899ba5"/><stop offset=".24" stop-color="#fcffff"/><stop offset=".36" stop-color="#c3d0d6"/><stop offset=".63" stop-color="#748590"/><stop offset=".85" stop-color="#e7eef1"/><stop offset="1" stop-color="#9facb0"/></linearGradient>
+ <linearGradient id="bracketID" x1=".22" x2=".73" y1=".9" y2=".2"><stop stop-color="#273138"/><stop offset=".33" stop-color="#647b86"/><stop offset=".69" stop-color="#ebf5f8"/><stop offset=".78" stop-color="#a2b1bd"/><stop offset="1" stop-color="#3b4b54"/></linearGradient>
+ <linearGradient id="handleID" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17373f"/><stop offset=".2" stop-color="#47737a"/><stop offset=".48" stop-color="#152c34"/><stop offset=".95" stop-color="#07151c"/></linearGradient>
+ <path id="teethID" d="M9 35 106 20 170 115 160 117 155 109 146 111 151 119 140 121 135 113 126 115 131 123 120 125 115 117 106 119 111 127 100 129 95 121 86 123 91 131 80 133 75 125 66 127 71 135 60 137Z"/>
+</defs>
+<use href="#teethID" transform="translate(-1 3)" fill="#46565e"/>
+<use href="#teethID" fill="url(#metalID)" stroke="#dbe3e4" stroke-width="1"/>
+<path d="m48 60 62-10 37 49-63 12z" fill="#021b28" opacity=".21"/>
+<path d="M42 47 60 44 111 110 95 113Z" fill="url(#bracketID)" stroke="#35454c" stroke-width="2"/>
+<path d="M87 74 72 63 58 34 66 29 85 48 97 70Z" fill="url(#bracketID)" stroke="#384b52" stroke-width="1.3"/>
+<path d="M96 71 85 49 66 29 74 25 94 44 102 64Z" fill="#657680"/>
+<g transform="rotate(-9 74 28)"><rect x="22" y="16" width="108" height="29" rx="13" fill="url(#handleID)" stroke="#102731" stroke-width="2"/>
+<path d="M37 16h75a5 5 0 0 1 5 4v7q-42-8-80 0z" fill="#41e8c9"/>
+<path d="M38 18h73" stroke="#c5fff0" stroke-width="1.6"/>
+<path d="M30 21v19M35 21v20M117 22v18M122 22v15" stroke="#112a34" stroke-width="2"/>
+<path d="M49 32h53" stroke="#42626c" stroke-width="3" stroke-dasharray="2 3"/></g></svg>
+</div>
+    </div>
+    <span id="orbit" hidden>Поверните модель пальцем или мышью　↔</span>
+  </div>
+  <div class="build-panel">
+   <div id="play-panel" class="screen">
+     <h2>Построим <br>шоурум?</h2>
+     <div id="progress" aria-hidden="true"></div>
+     <div class="material" aria-live="polite" aria-atomic="true">
+      <img id="packshot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cGF0aCBkPSJNNiA4OSAyNCA3MCA0MiA0NSA2NiAzMCA4MyA0OCA5NyA3MyAxMTUgOTAgNjUgMTA2WiIgZmlsbD0iI2UxYmQ4MyIvPjxwYXRoIGQ9Im02NiAzMCAxNyAxOCAxNCAyNSAxOCAxNy01MCAxNi0yOS05IDM5LTE0LTIwLTE5WiIgZmlsbD0iI2JmOTY2MCIvPjxwYXRoIGQ9Ik02IDg5IDI0IDcwIDQyIDQ1IDY2IDMwIDQzIDY1WiIgZmlsbD0iI2ZmZGQ5YyIvPjxwYXRoIGQ9Ik0yMSA4N2wyOS01LTEzLTUgMjItMTgtMiAxMCAxMiAxMi0zNCAxMSIgZmlsbD0iI2VkY2E5MCIvPjwvc3ZnPg==" alt="" draggable="false">
+      <div><span id="family"></span><strong id="material"></strong><p id="purpose"></p></div>
+     </div>
+     <div class="commands"><button id="applyStep">Заложить основу →</button><button id="autoStep">Автосборка</button></div>
+     <a class="direct" href="mailto:hello@611.su?subject=Bergauf%20%C3%97%20611">Обсудить проект с 611 ↗</a>
+   </div>
+   <div class="finish" id="finish" hidden>
+    <span class="kicker">14 категорий　/　1 шоурум</span>
+    <h2>Фундамент <br>есть.</h2>
+    <p>Давайте обсудим, что построим вместе. За 20 минут покажем, как связать каталог Bergauf, подбор материалов и&nbsp;заявки дилеров.</p>
+    <a class="talk" href="mailto:hello@611.su?subject=Bergauf%20%C3%97%20611%20%E2%80%94%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B0">Начать диалог с 611 ↗</a>
+    <div class="social"><a href="https://t.me/studio611">Telegram ↗</a><a href="mailto:hello@611.su">hello@611.su ↗</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="bottom"><span>Демонстрационная модель, не инструкция по строительству</span><span class="screen">611® × Bergauf</span><span class="print-only"><a href="/bergauf/#s-build">Собрать шоурум на сайте 611 ↗</a></span></div>
+</section>
+
+</main>
+<nav class="screen" aria-label="Навигация по предложению"><button onclick="turn(-1)" aria-label="Назад">←</button><button id="page" onclick="directory()">01 / 10</button><button onclick="turn(1)" aria-label="Дальше">→</button><button id="buildShortcut" onclick="gotoPage(sections.length-1)">Стройка ↗</button></nav>
+<dialog id="directory"><button class="x" onclick="this.parentNode.close()">Закрыть ×</button><div></div></dialog>
+<script defer src="./assets/gsap.min.js"></script>
+<script defer src="./assets/pavilion.js"></script>
+<script defer src="./assets/proposal.js"></script>
+<script defer src="./assets/interactions.js"></script>
+</body></html>

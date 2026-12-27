@@ -1,0 +1,109 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Прототип сайта Bergauf · 611</title><meta name="robots" content="noindex,nofollow,noarchive">
+<style>
+@font-face{font-family:IT;src:url("../assets/inter.ttf");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f3;color:#053c50;font:500 18px IT,Arial,sans-serif}
+a,button,input{font:inherit;color:inherit}
+button,a{cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}
+header,.group,.task,form,.leadhead,.leadcard button,.shortcuts{display:flex;align-items:center}
+header,.task,.leadhead,.leadcard button{justify-content:space-between}
+header{width:min(92%,1500px);margin:0 auto;padding:24px 0}
+header img{width:132px}.group{gap:2.5vw;font-size:16px}
+.dealer,.group .buy{border-radius:40px;padding:13px 20px;background:#9dfce9;color:#003549}
+.group .buy{background:transparent;border:1px solid #a3b5b9}
+.task:hover,.group a:hover{color:#009682}
+main{position:relative;max-width:1640px;margin:auto}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:#e7eeec;position:relative}
+.hero-copy{padding:clamp(30px,4vw,70px) 6vw 116px 5vw}
+.hero img{height:100%;width:100%;min-height:0;object-fit:cover;position:absolute;inset:0}
+.art{position:relative;overflow:hidden;background:#989888}
+small{font:550 13px/1.25 Menlo,monospace;text-transform:uppercase;letter-spacing:.05em}
+h1{font-size:clamp(64px,7vw,116px);letter-spacing:-.062em;line-height:.9;margin:24px 0 34px;font-weight:630}
+.task{border-bottom:1px solid #bdcccd;font-size:clamp(19px,1.63vw,26px);padding:12px 0}
+.task b{font-size:.85em}
+#find{display:flex;gap:12px;align-items:center;border-radius:50px;background:#10191e;color:white;padding:9px 10px 9px 25px;width:min(78%,840px);position:absolute;bottom:22px;left:50%;transform:translateX(-50%);box-shadow:0 10px 26px #0a21292b}
+#find input{font-size:18px;flex:1;min-width:0;background:none;color:white;border:0;padding:9px}
+#find input::placeholder{color:#d1e0df}#find button{padding:13px 23px;border-radius:40px;background:#9dfce9;color:#0a343a}
+.shortcuts{justify-content:space-between;gap:16px;width:92%;margin:24px auto 52px}.shortcuts a{font-size:18px;display:flex;justify-content:space-between;gap:8px;padding:12px 0;flex:1;border-bottom:1px solid #b1c2c6}
+#join{max-width:min(480px,94vw);padding:0;border:0;border-radius:24px;background:#fff;color:#063d51}#join::backdrop{background:#12212ab0}
+.leadcard{padding:28px}.leadhead img{width:92px}.leadhead span{display:none}
+.leadcard h3{margin:24px 0 0;font-size:32px;line-height:1.05;letter-spacing:-.045em}
+.leadcard p{font-size:16px;margin:14px 0}
+.leadcard form{display:block}.leadcard label{display:block;margin-top:12px;font-size:14px}
+.leadcard input{display:block;width:100%;padding:12px;font-size:16px;border:1px solid #ced9db;border-radius:10px;background:white;margin-top:5px}
+.leadcard button{margin:18px 0 12px;width:100%;border-radius:45px;background:#003e52;color:white;padding:14px 20px}
+.leadcard small{font:14px IT,Arial;letter-spacing:0;text-transform:none}
+.cancel{position:absolute;right:20px;top:24px;background:#ebf1f0;width:42px;height:42px;border-radius:50%}
+#thanks{padding:20px 0}
+@media (max-width:760px){
+ header{padding:16px 0}header img{width:94px}.group{font-size:14px}.group a{display:none}
+ .dealer{font-size:14px;padding:11px 15px}
+ .hero{display:flex;flex-direction:column}.hero-copy{padding:25px 6vw 18px}
+ h1{font-size:clamp(54px,13vw,80px);margin:20px 0}.task{padding:10px 0}.art{height:clamp(200px,42vw,310px)}
+ #find{width:94%;padding:6px 7px 6px 16px;gap:3px;bottom:14px}#find button{font-size:15px;padding:12px 14px}#find input{font-size:16px}
+ .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px auto}.shortcuts a{font-size:15px}
+}
+
+#client-nav{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;background:#10181d;padding:8px 12px;position:sticky;top:0;z-index:12;color:#e3e9ed;font:500 14px/1.2 IT,Arial,sans-serif;letter-spacing:0}
+#client-nav a{display:flex;align-items:center;min-height:36px;border-radius:50px;padding:7px 15px;color:inherit;text-decoration:none;white-space:nowrap}
+#client-nav a:hover{background:#263a44;color:white;opacity:1}
+#client-nav [aria-current=page]{color:#052f37;background:#9dfce9;font-weight:650}
+#client-nav b{margin-right:auto;letter-spacing:-.04em;font-size:20px}
+#client-nav a:last-child{margin-left:auto;font-size:13px;background:#ffffff14}
+html{scroll-padding-top:52px}
+@media screen and (max-width:600px){#client-nav{font-size:12.5px;gap:0;padding:6px 5px}#client-nav a{padding:6px 10px}#client-nav b{display:none}#client-nav a:last-child{font-size:12px}html{scroll-padding-top:48px}}
+@media screen and (max-width:369px){#client-nav a{padding-inline:7px}#client-nav{font-size:12px}}
+@media print{#client-nav{display:none!important}html{scroll-padding-top:0}}
+
+
+</style></head><body>
+<div id="client-nav" role="navigation" aria-label="Материалы Bergauf"><b>611®</b><a href="/bergauf/">КП</a><a href="/bergauf/prototype/" aria-current="page">Прототип сайта</a><a href="/bergauf/catalog/">Каталог</a><a href="/bergauf/611-Bergauf.pdf" download>PDF ↓</a></div>
+<header><img src="../assets/bergauf.svg" alt="Bergauf">
+<div class="group"><a href="../catalog/">Все материалы</a><a href="../catalog/?view=files">Документы</a><a class="buy" href="https://bergauf.ru/buying/">Где купить ↗</a><button class="dealer" onclick="openLead()">Стать дилером →</button></div></header>
+<main>
+<div class="hero">
+<div class="hero-copy"><small>Подбор материала</small><h1>Что будем<br>делать?</h1>
+<a class="task" href="../catalog/?q=клей+для+плитки">Уложить плитку <b>↗</b></a>
+<a class="task" href="../catalog/?q=полы">Выровнять пол <b>↗</b></a>
+<a class="task" href="../catalog/?q=краска">Покрасить стены <b>↗</b></a>
+</div>
+<div class="art"><img src="../assets/texture.jpg" alt="Нанесение клея зубчатым шпателем"></div>
+<form action="../catalog/" method="get" id="find"><svg viewBox="0 0 24 24" height="22" width="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" name="q" placeholder="Клей для ванной" aria-label="Поиск по каталогу"><button>Найти →</button></form>
+</div>
+<div class="shortcuts"><a href="../catalog/">Каталог <span>100 →</span></a><a href="../catalog/?view=files">Документы <span>→</span></a><a href="https://bergauf.ru/calc/">Расчёт расхода <span>↗</span></a><a href="https://bergauf.ru/buying/">Где купить <span>↗</span></a></div>
+</main>
+<dialog id="join"><button class="cancel" aria-label="Закрыть" onclick="this.parentElement.close()">×</button><div class="leadcard">
+   <div class="leadhead"><img src="../assets/bergauf.svg" alt="Bergauf"><span>Пример формы</span></div>
+   <form id="leadform" autocomplete="off">
+    <h3>Стать дилером</h3>
+    <p>Менеджер вашего региона позвонит и&nbsp;расскажет об условиях поставки.</p>
+    <label>Имя<input id="dealerName" type="text" required maxlength="48" pattern=".*\S.*" value="Алексей"></label>
+    <label>Телефон<input id="dealerTel" type="tel" required maxlength="24" value="+7 000 000-00-00"></label>
+    <label>Город<input id="dealerTown" type="text" required maxlength="60" pattern=".*\S.*" value="Екатеринбург"></label>
+    <button type="submit">Оставить заявку <span>→</span></button>
+   </form>
+   <div id="thanks" hidden aria-live="polite">
+    <b>✓</b><h3>Заявка принята</h3>
+    <p>Региональный менеджер свяжется с вами по указанному телефону. Подготовьте вопросы о поставках и ассортименте.</p>
+    <button type="button" id="again">Посмотреть форму ещё раз ↺</button>
+   </div>
+   <small>Демонстрация. Данные не сохраняются и не отправляются.</small>
+  </div></dialog>
+<script>
+const get=id=>document.getElementById(id), join=get('join'), lead=get('leadform'),tel=get('dealerTel')
+function showLead(done){get('thanks').hidden=!done;lead.hidden=done}
+function openLead(){showLead(false);join.showModal()}
+get('find').onsubmit=()=>{const q=get('find').elements.q;if(!q.value.trim())q.value='клей для ванной'}
+join.addEventListener('close',()=>{lead.reset();tel.setCustomValidity('')})
+get('again').onclick=()=>{showLead(false);get('dealerName').focus()}
+tel.oninput=()=>tel.setCustomValidity('')
+lead.onsubmit=e=>{
+  e.preventDefault()
+  if(!/^\+?[\d() -]+$/.test(tel.value)||!/^\d{10,15}$/.test(tel.value.replace(/\D/g,''))){
+    tel.setCustomValidity('Проверьте номер телефона');tel.reportValidity();return
+  }
+  lead.reset();showLead(true);get('again').focus()
+}
+if(new URLSearchParams(location.search).get('dealer')==='1')openLead()
+</script></body></html>

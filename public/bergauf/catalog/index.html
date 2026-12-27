@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Каталог материалов Bergauf · 100 карточек</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff1f0;color:#142e38;font:16px Arial,sans-serif;padding:0 4vw 190px}header,.row,nav,.line{display:flex;align-items:center;gap:8px}header,.row,.line{justify-content:space-between}header{height:86px;border-bottom:1px solid #ccd5d6}header img{width:122px}small,.tag{font:600 11px Arial;letter-spacing:1px;text-transform:uppercase;color:#56717b}h1{font-size:clamp(36px,5vw,84px);letter-spacing:-.055em;line-height:1;margin:40px 0 25px;overflow-wrap:anywhere}sup{font-size:17px;letter-spacing:0;color:#53747e;margin-left:10px}
+button,a,input{font:inherit;color:inherit;border:0;background:none;text-decoration:none;cursor:pointer;border-radius:30px;padding:12px 16px}button:hover,a:hover{background:#daebed;color:#064963}input{min-width:0;flex:1;cursor:text;padding:12px 4px}input::placeholder{color:#bcc8cf}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr));gap:12px}.card,article{background:white;border-radius:22px;padding:22px}.card{display:flex;flex-direction:column;text-align:left;gap:7px;align-items:start;transition:background .2s}.card:hover{background:#faffff;box-shadow:inset 0 0 0 2px #99c9d5}.photo{width:100%;height:190px;object-fit:contain;align-self:center;margin:12px 0;filter:drop-shadow(0 9px 7px #15364519)}.card strong{font-size:23px;letter-spacing:-.035em}.card span{line-height:1.35;color:#50626b}.card .row{width:100%;margin-top:auto;padding-top:16px}.arrow{font-size:22px}#dock{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(960px,96vw);background:#142328f7;color:white;border-radius:35px;padding:9px;box-shadow:0 12px 46px #001d3040;z-index:2}nav{overflow:auto;scrollbar-width:none;white-space:nowrap}nav button,nav a{font-size:14px;flex:none}#rail{border-bottom:1px solid #ffffff24;padding:0 0 7px;margin:0 8px 7px}#rail button{padding:9px 13px}.active{background:white;color:#142328}.cta{background:#bafb54;color:#142328;font-weight:bold}#panel:empty,#rail:empty{display:none}#panel{padding:12px;max-height:50dvh;overflow:auto}#panel button,#panel a{display:inline-block;text-align:left;font-size:15px}#panel h3{margin:8px 12px}article{display:grid;grid-template-columns:35% 1fr;gap:20px;line-height:1.5}article .photo{height:300px;align-self:start;position:sticky;top:20px}article h2{margin-top:0;letter-spacing:-.03em}.line{padding:13px 0;border-bottom:1px solid #e4e8ea;border-radius:0;overflow-wrap:anywhere}.line b{text-align:right}section{min-width:0}#core{overflow:visible}#core button,#core a{background-color:#ffffff12}#core .cta{background:#bafb54}#core button:hover,#core a:hover{background:#e2f2f2;color:#132b35}#core input{width:80px}#core .clear{padding:9px}#core .back{margin-right:auto}
+@media(max-width:700px){header{height:66px}header img{width:95px}h1{margin:27px 0 20px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.card{padding:12px;border-radius:15px;overflow-wrap:anywhere}.card strong{font-size:16px}.card span{font-size:13px}.photo{height:130px}.card small{font-size:9px}.card .row{padding-top:5px}article{display:block;padding:16px}article .photo{position:static;height:170px}nav{gap:4px}#core button,#core a{padding:12px 10px;font-size:13px}.wide{display:none}#dock{border-radius:27px;padding:7px}#rail{margin:0 4px 6px}#core{overflow:auto}header small{font-size:9px}}
+
+:root{--ink:#142e38;--paper:#eff1f0;--rule:#d6e0e0;--accent:#006384}
+html{scroll-padding-bottom:168px}
+#home{padding:0;border-radius:0}#home img{display:block}
+#switch,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tools{margin:14px 0}.tools button,.tools a{margin:0}
+button,a,input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #16a5d8;outline-offset:-3px}
+input[type=search]{color:white}
+.inline,.sheet a{padding:0;color:var(--accent);border-radius:0;text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:1px;text-decoration-color:#98bdc9;white-space:normal;text-align:left}
+.tagbtn,.ghost,select{display:inline-block;border:1px solid #b9cecf;border-radius:30px;background:white;color:var(--ink);font:600 14px Arial;padding:11px 15px;margin:4px 5px 4px 0;max-width:100%;cursor:pointer}
+.ghost{color:white;border-color:#ffffff4d;background:none}
+.callout .cta{font-size:14px}
+.box,.note{border-radius:19px;padding:24px;background:white;margin:16px 0;line-height:1.45;overflow-wrap:anywhere}
+.box h2,.box h3{margin-top:0}
+.hint,.foot{color:#485f69;line-height:1.5;font-size:15px}
+.tile{background:white;border-radius:22px;display:flex;flex-direction:column;min-width:0}
+.tile .card{flex:1;width:100%;padding-bottom:12px}
+.compare-btn{border-radius:0 0 21px 21px;border-top:1px solid var(--paper);font-size:14px;color:var(--accent)}
+.selected{background:#ddf4ee}
+.blank{display:flex;align-items:center;justify-content:center;color:#527383;background:#eef2f2;font-weight:bold;font-size:22px}
+#core .back{flex-shrink:0}#core input{min-width:42px}
+.menu-links{padding-bottom:10px;border-bottom:1px solid #ffffff26}
+.menu-links button{background:#ffffff12;margin:3px}
+.menu-links button:hover{background:white}
+.overflow{overflow-x:auto;margin:16px 0}
+.compare{min-width:100%;width:auto}.compare th,.compare td{min-width:195px;max-width:360px;font-size:15px;overflow-wrap:anywhere}
+.compare th{color:#365260;background:#f7fafa}.compare thead{font-weight:bold}.remove{padding:5px 8px;font-size:12px;background:#edf1f1;margin:6px}
+.file-row{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.file-row:last-child{border-bottom:none}.file-row>button,.file-row>small{flex:none;width:23%;font-size:14px}
+.file-link{border-radius:0;flex:1;padding:0}.file-link small{white-space:nowrap;font-size:10px}
+.servicegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.servicegrid .box{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.42}
+td,th{padding:12px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:#435c65}
+article td{overflow-wrap:anywhere}
+
+@media(max-width:700px){
+ body{padding-inline:3vw;padding-bottom:165px}
+ .reading #main{font-size:16px}.reading header{padding-inline:2vw}
+ .sheet{padding:20px 16px;border-radius:16px;margin:10px 0}
+ .sheet .folio{margin-bottom:18px}.sheet .folio small{font-size:9px;letter-spacing:.4px}.folio small:last-child{white-space:nowrap}
+ .sheet h1,.sheet .title{font-size:30px}
+ .sheet h2{font-size:24px}.sheet h3{font-size:19px}
+ .sheet .lead{font-size:17px}.hint,.foot{font-size:14px}
+ .tagbtn,select,.ghost{font-size:13px;padding:10px 11px}
+ .tile{border-radius:15px}.card .photo{height:110px}
+ .card .row{gap:2px}.compare-btn{font-size:12px}
+ #switch{gap:3px}#switch .tagbtn{padding:9px;margin:0}
+ .servicegrid{display:block}.servicegrid .box{margin-top:10px}
+ .file-row{display:block}.file-row>button,.file-row>small{width:auto;display:block;margin-bottom:6px}.file-link{font-size:15px}
+ #core{gap:3px}#core button,#core a{font-size:12px;padding:12px 9px}
+ #core input{font-size:16px;min-width:64px}
+ #core input::placeholder{font-size:12px}
+ .box,.note,.callout,.soft{padding:15px}
+ .callout .ghost{margin-top:10px}
+ .numbers{gap:9px}.numbers div{font-size:12px}.numbers b{font-size:30px}
+ .phase{gap:9px}.phase>b{font-size:14px;width:38px}
+ td,th{padding:8px 5px;font-size:13px}
+ .tasks,.tasks tbody,.tasks tr,.tasks td{display:block;width:auto}.tasks thead{display:none}.tasks tr{padding-block:9px;border-bottom:1px solid var(--rule)}.tasks td{border:0;font-size:15px;padding:3px 0}
+ .queries,.queries tbody{display:block}.queries thead{display:none}
+ .queries tr{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+ .queries td{border:0;padding:3px 0}.queries td:first-child{grid-column:1/-1;font-size:16px;margin-bottom:5px}
+ .queries td:nth-child(2),.queries td:nth-child(3){font-size:15px}
+ .queries td:nth-child(2):before{content:'Сайт '}.queries td:nth-child(3):before{content:'Демо '}
+ .queries td:before{font-weight:normal;color:#4a6773;font-size:14px}
+ .overflow.box{padding:8px}.compare td,.compare th{min-width:140px;font-size:13px}
+}
+@media(max-width:380px){#core button,#core a{padding-inline:7px}.reading #core button{font-size:12px}#home img{width:80px}.reading .sheet h1,.reading .sheet .title{font-size:27px}}
+
+#client-nav{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;background:#10181d;padding:8px 12px;position:sticky;top:0;z-index:12;color:#e3e9ed;font:500 14px/1.2 IT,Arial,sans-serif;letter-spacing:0}
+#client-nav a{display:flex;align-items:center;min-height:36px;border-radius:50px;padding:7px 15px;color:inherit;text-decoration:none;white-space:nowrap}
+#client-nav a:hover{background:#263a44;color:white;opacity:1}
+#client-nav [aria-current=page]{color:#052f37;background:#9dfce9;font-weight:650}
+#client-nav b{margin-right:auto;letter-spacing:-.04em;font-size:20px}
+#client-nav a:last-child{margin-left:auto;font-size:13px;background:#ffffff14}
+html{scroll-padding-top:52px}
+@media screen and (max-width:600px){#client-nav{font-size:12.5px;gap:0;padding:6px 5px}#client-nav a{padding:6px 10px}#client-nav b{display:none}#client-nav a:last-child{font-size:12px}html{scroll-padding-top:48px}}
+@media screen and (max-width:369px){#client-nav a{padding-inline:7px}#client-nav{font-size:12px}}
+@media print{#client-nav{display:none!important}html{scroll-padding-top:0}}
+
+
+#client-nav{margin-inline:-4vw}
+#switch{text-align:right;display:block;font-size:14px;color:#435a66}
+#switch b{display:block;font-size:17px;color:#142e38}
+dialog{border:0;border-radius:20px;padding:22px;width:min(94vw,540px);color:var(--ink)}
+dialog::backdrop{background:#0a283785}
+dialog textarea{font:16px Arial;width:100%;padding:12px;border:1px solid #bcd1d3;border-radius:10px}
+.reply-btn{background:#edf4f3;padding:8px 12px;font-size:14px;margin:4px 0}
+@media(max-width:700px){#client-nav{margin-inline:-3vw}#switch{font-size:11px}#switch b{font-size:14px}.reply-btn{display:block}}
+@media(max-width:420px){#core .back[aria-label]{font-size:0;width:30px;padding-inline:4px}#core .back[aria-label]::after{content:'←';font-size:16px}#core input{min-width:52px}}
+</style>
+</head>
+<body><div id="client-nav" role="navigation" aria-label="Материалы Bergauf"><b>611®</b><a href="/bergauf/">КП</a><a href="/bergauf/prototype/">Прототип сайта</a><a href="/bergauf/catalog/" aria-current="page">Каталог</a><a href="/bergauf/611-Bergauf.pdf" download>PDF ↓</a></div>
+<header><button id="home" onclick="start()" aria-label="Все материалы"><img src="../assets/bergauf.svg" alt="Bergauf"></button><div id="switch"><b>Каталог материалов</b>Фотографии и данные Bergauf</div></header>
+<main id="main"></main>
+<div id="dock">
+  <div id="panel"></div>
+  <nav id="rail" aria-label="Разделы"></nav>
+  <nav id="core" aria-label="Управление"></nav>
+</div>
+<dialog id="reply"><div class="row"><h2 id="replyTitle">Ответ покупателю</h2><button aria-label="Закрыть" onclick="$('reply').close()">✕</button></div>
+<p class="hint">Проверьте вариант материала, завод и документ перед отправкой. Текст можно изменить.</p>
+<textarea id="message" aria-labelledby="replyTitle" rows="9"></textarea>
+<div class="tools"><button class="cta" id="copy" onclick="copyText($('message'),this)">Скопировать текст</button><button onclick="$('reply').close()">Готово</button></div>
+</dialog>
+<script src="products.js"></script><script>
+
+'use strict'
+const $ = id => document.getElementById(id)
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn = (label,fn,cls='',extra='') => '<button type="button" class="'+cls+'" onclick="'+fn+'" '+extra+'>'+label+'</button>'
+const link = (label,url,cls='') => '<a target="_blank" rel="noopener" class="'+cls+'" href="'+esc(url)+'">'+label+' ↗</a>'
+const photo = x => x.image ? '<img alt="" class="photo" src="'+x.image+'">' : '<div class="photo blank">Bergauf</div>'
+
+const cats = [...new Set(data.flatMap(x=>x.categories))].filter(c=>c!='Вне разделов').sort((a,b)=>a.localeCompare(b,'ru'))
+const count = c => data.filter(d=>d.categories.includes(c)).length
+const root = 'https://bergauf.ru/'
+const files = []
+const plants = ['Невьянск','Лаишево','Марусино','Стерлитамак','БСТ']
+function kind(label) {
+  if (/деклар/i.test(label)) return 'Декларации'
+  if (/[сc]ертификат/i.test(label)) return 'Сертификаты'
+  if (/карточк|технич.*лист/i.test(label)) return 'Карточки'
+  if (/свидетельств|СГР/i.test(label)) return 'Свидетельства'
+  if (/макет|модель/i.test(label)) return 'Упаковка'
+  if (/протокол/i.test(label)) return 'Протоколы'
+  return 'Другие'
+}
+function addFile([label,url],id) {
+  const file={id,label,url,kind:kind(label),plant:plants.find(p=>label.includes(p))||'',type:url.split('.').pop().toUpperCase()}
+  file.number=files.length
+  file.text=normalize([label,file.kind,file.type].join(' '))
+  files.push(file)
+}
+data.forEach((d,i)=>[...d.docs,...d.otherFiles].forEach(f=>addFile(f,i)))
+library.forEach(f=>addFile(f,-1))
+const docKinds = [...new Set(files.map(f=>f.kind))].sort()
+function normalize(s) {
+  // Keep fractions intact. Cyrillic product spellings are aliases, not new SKUs.
+  return s.toLowerCase().replaceAll('ё','е').replace(/(\d)[,.](\d)/g,'$1d$2')
+    .replace(/[^а-яa-z0-9]+/g,' ').replace(/(\d)мм/g,'$1 мм').trim()
+}
+const aliases = new Map(Object.entries({
+  керамик:'keramik',кристал:'crystal',кристалл:'crystal',паста:'pasta',декор:'dekor',боден:'boden',
+  про:'pro',плюс:'plus',профи:'profi',термо:'termo',клеи:'клей',клея:'клей',
+  плитки:'плитк',плитка:'плитк',плитку:'плитк',ванной:'ванн',ванная:'ванн',ванну:'ванн',
+  теплого:'тепл',теплый:'тепл',пола:'пол',полов:'пол',декларация:'деклар',декларации:'деклар',
+  сертификаты:'сертификат',штукатурки:'штукатур',c0:'с0',c1:'с1',c2:'с2'
+}))
+function words(q) {
+  return normalize(q).split(' ').filter(w=>w&&!['для','в','на','по','с','из','и'].includes(w)).map(w=>aliases.get(w)||w)
+}
+function useText(d) {
+  return d.usage.flatMap(t=>t.rows.filter(row=>row.slice(1).some(Boolean)).map(r=>r[0]))
+}
+const lookup=data.map((d,i)=>({
+  i,name:normalize(d.name),
+  text:normalize([d.name,d.description,d.summary,...d.categories,d.categories.includes('Клеи')?'клей':'',
+    ...d.features,d.pack,...d.specs.filter(([k,v])=>v).flat(),...useText(d)].join(' ')),
+  docs:files.filter(f=>f.id===i)
+}))
+function matches(text,w) {
+  if(w==='пол') return /(^| )пол(а|у|ом|ы|ов|ах)?( |$)/.test(text)
+  if(w==='тепл') return /(^| )тепл(ый|ого|ом|ые|ых|ыми|ым) /.test(text)
+  if(w==='плитк') return /(^| )плит(к|очн)/.test(text)
+  if(w==='ванн') return /(^| )ванн/.test(text)
+  if(w==='клей') return /(^| )клей( |$)/.test(text)
+  if(/^\d+d\d+$/.test(w)) return text.split(' ').includes(w)
+  return text.includes(w)
+}
+function missing(row,terms) {return terms.filter(w=>!matches(row.text,w))}
+function sortedProducts(q) {
+  const terms=words(q)
+  return lookup.filter(row=>{
+    if(terms.includes('клей')&&!data[row.i].categories.includes('Клеи'))return false
+    const rest=missing(row,terms)
+    return !rest.length || row.docs.some(f=>rest.every(w=>matches(f.text,w)))
+  }).sort((a,b)=>Number(terms.includes(b.name))-Number(terms.includes(a.name))||a.i-b.i)
+}
+function matchFile(f,terms) {
+  if(terms.includes('клей')&&(f.id<0||!data[f.id].categories.includes('Клеи')))return false
+  return terms.every(w=>matches(f.text,w)||(f.id>=0 && matches(lookup[f.id].text,w)))
+}
+const empty = {view:'catalog',cat:'',query:'',only:false,calc:false,kind:'',plant:'',tab:0,item:-1,depth:0}
+
+const params=new URLSearchParams(location.search)
+const firstView=['catalog','services','files'].includes(params.get('view'))?params.get('view'):'catalog'
+let state={...empty,view:firstView,query:(params.get('q')||'').slice(0,140)}
+let menu='', saved=new Set(), selected=new Set()
+history.scrollRestoration='manual'
+function remember() {history.replaceState({...state,y:scrollY},'')}
+function go(view,params={}) {
+  remember()
+  state={...empty,view,origin:state.view,...params,depth:state.depth+1}
+  history.pushState(state,'','#'+view)
+  draw()
+}
+function back(){if(state.depth) history.back();else start()}
+function start(){if(state.view==='catalog'){state={...empty,depth:state.depth};history.replaceState(state,'',location.pathname);draw()}else go('catalog')}
+window.addEventListener('popstate',e=>{state=e.state||{...empty};draw(state.y||0)})
+function category(i){state.cat=cats[i]||'';state.query='';state.only=state.calc=false;draw()}
+function toggle(key){menu=menu===key?'':key;panel()}
+function closePanel(){menu='';panel()}
+function choose(key,val){state[key]=val;draw()}
+function openItem(i,tab=0){go('item',{item:i,tab})}
+function flipSaved() {
+  if(saved.has(state.item)) saved.delete(state.item)
+  else saved.add(state.item)
+  draw(scrollY)
+}
+function flipCompare(i) {
+  if(selected.has(i))selected.delete(i)
+  else if(selected.size<4)selected.add(i)
+  else {menu='full';panel();return}
+  draw(scrollY)
+}
+function panel() {
+  let s=''
+  if(menu==='menu'){
+    s='<div class="menu-links">'+btn('Каталог','start()')+btn('Все документы',"go('files')")+btn('Сравнение · '+selected.size,"go('compare')")+btn('Избранное · '+saved.size,"go('catalog',{only:true})")+btn('Сервисы и дилеры',"go('services')")+'</div><h3>Материалы</h3>'+cats.map((c,i)=>btn(esc(c)+' · '+count(c),"go('catalog',{cat:cats["+i+"]})")).join('')+btn('Строительный песок',"go('catalog',{query:'песок'})")
+  }else if(menu==='filter'){
+    s='<h3>Показывать</h3>'+btn('С калькулятором',"choose('calc',!state.calc)",state.calc?'active':'')+btn('Избранное · '+saved.size,"choose('only',!state.only)",state.only?'active':'')+btn('Сбросить всё','start()')
+  }else if(menu==='full'){
+    s='<p>Уже выбраны четыре материала. Уберите один из сравнения, чтобы добавить другой.</p>'+btn('К сравнению',"go('compare')",'cta')
+  }
+  $('panel').innerHTML=s
+}
+const menuBtn=()=>btn('☰ <span class="wide">Меню</span>',"toggle('menu')",'','aria-label="Меню"')
+const backBtn=()=>btn('← Назад','back()','back','aria-label="← Назад"')
+function searchBox(placeholder) {
+  return '<input type="search" autocomplete="off" aria-label="'+placeholder+'" placeholder="'+placeholder+'" value="'+esc(state.query)+'" oninput="onQuery(this.value)">'
+}
+function onQuery(q) {
+  state.query=q; closePanel(); scrollTo(0,0); remember()
+  if(state.view==='files')documents()
+  else results()
+}
+function fileRow(f,showName=false) {
+  const context=showName?(f.id<0?'<small>О продукции</small>':btn(esc(data[f.id].name),'openItem('+f.id+',3)','inline')):''
+  return '<div class="file-row">'+context+link(esc(f.label)+' <small>'+esc(f.type)+'</small>',f.url,'file-link')+btn('Ответ','reply('+f.number+')','reply-btn','title="Подготовить ответ покупателю"')+'</div>'
+}
+function results() {
+  const {cat,query,only,calc}=state
+  const found=sortedProducts(query).filter(({i})=>(!cat||data[i].categories.includes(cat))&&(!only||saved.has(i))&&(!calc||data[i].calc))
+  const terms=words(query)
+  const direct=terms.length&&(/деклар|сертифик|сгр|свидетель|протокол|карточк|производство|невьянск|марусино|лаишево|стерлитамак|бст|pdf/.test(normalize(query)))
+  const showSand=!cat&&!only&&!calc&&/песок|песк/.test(normalize(query))
+  const badges=(only?btn('Избранное ×',"choose('only',false)",'tagbtn'):'')+(calc?btn('С калькулятором ×',"choose('calc',false)",'tagbtn'):'')
+  let top='<h1>'+esc(cat||(only?'Избранное':query?'Результаты':'Материалы'))+'<sup>'+found.length+'</sup></h1>'+badges
+  if(query)top+='<div class="tools">'+btn('Искать в документах →',"go('files',{query:state.query})",'tagbtn')+btn('Очистить','start()','inline')+'</div>'
+  if(showSand)top+='<div class="note"><b>Строительный песок</b><p>Самостоятельное направление с прямым контактом менеджера.</p>'+link('Описание и контакт',root+'catalog/pesok/','inline')+'</div>'
+  if(direct){
+    const rows=found.flatMap(row=>row.docs.filter(f=>matchFile(f,terms)))
+    if(rows.length)top+='<div class="box"><h3>Документы · '+rows.length+'</h3>'+rows.slice(0,6).map(f=>fileRow(f,true)).join('')+(rows.length>6?btn('Показать все совпадения',"go('files',{query:state.query})",'tagbtn'):'')+'</div>'
+  }
+  if(query&&found.length)top+='<p class="hint">Совпадения по данным производителя. Перед выбором проверьте область применения и ограничения в карточке.</p>'
+  $('main').innerHTML=top+'<div id="grid">'+found.map(({i})=>{
+    const d=data[i]
+    const context=(cat||d.categories[0])
+    return '<div class="tile">'+btn('<small>'+esc(context)+'</small>'+photo(d)+'<strong>'+esc(d.name)+'</strong><span>'+esc(d.summary||d.description)+'</span><div class="row"><small>'+esc(d.pack)+'</small><b class="arrow">'+(saved.has(i)?'★':'↗')+'</b></div>','openItem('+i+')','card')+btn(selected.has(i)?'✓ В сравнении':'+ Сравнить','flipCompare('+i+')','compare-btn'+(selected.has(i)?' selected':''))+'</div>'
+  }).join('')+'</div>'+(!found.length&&!showSand?'<p>'+(only&&!saved.size?'Добавьте материалы звёздочкой в карточке.':'По этим условиям ничего не найдено. Попробуйте серию или вид работ.')+'</p>'+btn('Все материалы','start()','active'):'')
+}
+function documents(){
+  const terms=words(state.query)
+  const found=files.filter(f=>(!state.kind||state.kind===f.kind)&&(!state.plant||state.plant===f.plant)&&matchFile(f,terms))
+  const total=new Set(found.map(f=>f.url)).size
+  const select=(key,values,label)=>'<select aria-label="'+label+'" onchange="choose(\''+key+'\',this.value)"><option value="">'+label+'</option>'+values.map(v=>'<option '+(state[key]===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'
+  $('main').innerHTML='<h1>Документы<sup>'+total+'</sup></h1><div class="tools">'+select('kind',docKinds,'Все виды')+select('plant',plants,'Все площадки')+btn('Сбросить',"state.query=state.kind=state.plant='';draw()",'inline')+'</div><p class="hint">'+found.length+' ссылок · '+total+' уникальных адресов. У одного файла может быть несколько карточек. Площадки определены по названию документа. Действие и применимость уточняйте у Bergauf.</p><div class="box">'+(found.length?found.map(f=>fileRow(f,true)).join(''):'Нет совпадений. Уберите фильтр или укажите только часть названия.')+'</div>'
+}
+function usage(d) {
+  return '<h2>Область применения</h2><p class="hint">«✓» — отметка Bergauf. Прочерк означает пустую ячейку в исходной таблице. Учитывайте сноски и требования производителя.</p>'+d.usage.map(t=>{
+    if(!t.rows.length)return '<p><b>'+t.headers.map(esc).join(' · ')+'</b></p>'
+    if(t.headers.length===1)return (t.headers[0]?'<h3>'+esc(t.headers[0])+'</h3>':'')+t.rows.map(r=>'<p>'+esc(r[0])+'</p>').join('')
+    return '<div class="overflow"><table><thead><tr>'+t.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><td>'+esc(r[0])+'</td>'+r.slice(1).map(b=>'<td>'+(b?'✓':'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+  }).join('')
+}
+function product(){
+  const {item,tab}=state, d=data[item]
+  const rows=lookup[item].docs
+  rail(['Обзор','Применение','Характеристики','Документы · '+rows.length,'Инструкция'],tab,"n=>choose('tab',n)")
+  $('core').innerHTML=btn(state.depth&&state.origin!=='catalog'?'← Назад':'← Каталог','back()','back')+btn(saved.has(item)?'★':'☆','flipSaved()','','aria-label="Избранное" aria-pressed="'+saved.has(item)+'"')+(d.calc?link('Расход',d.calc):'')+link('Где купить',root+'buying/','cta')
+  let body=''
+  if(tab===0)body='<h2>'+esc(d.summary||d.description)+'</h2>'+(d.summary&&d.description!==d.summary?'<p>'+esc(d.description)+'</p>':'')+'<b>'+esc(d.pack)+'</b><ul>'+d.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+btn('Область применения',"choose('tab',1)",'tagbtn')+btn('Открыть документы',"choose('tab',3)",'tagbtn')
+  if(tab===1)body=usage(d)
+  if(tab===2)body='<h2>Характеристики</h2>'+(d.specs.length?d.specs.map(([k,v])=>'<div class="line"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join(''):'См. исходную карточку.')+'<p class="hint">Сверьте актуальные значения и сноски с производителем.</p>'
+  if(tab===3)body='<h2>Документы</h2><p class="hint">'+esc(d.summary||d.description)+'</p>'+rows.map(f=>fileRow(f)).join('')+btn('Все документы',"go('files',{query:data[state.item].name})",'tagbtn')
+  if(tab===4)body='<h2>Инструкция</h2><p>Оглавление производителя. Полный текст и условия выполнения работ доступны в исходной карточке на вкладке «Инструкция».</p><ol>'+d.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+link('Перейти к инструкции Bergauf',d.url+'#:~:text='+encodeURIComponent('Инструкция'),'tagbtn')
+  $('main').innerHTML='<h1>'+esc(d.name)+'</h1><article><div>'+photo(d)+'<div class="tools">'+btn(selected.has(item)?'Убрать из сравнения':'+ Сравнить','flipCompare(state.item)','tagbtn')+(selected.size?btn('Сравнение · '+selected.size,"go('compare')",'inline'):'')+'</div></div><section>'+body+link('Карточка на Bergauf',d.url,'line')+'</section></article>'
+}
+function compare(){
+  const ids=[...selected]
+  const row=(label,render)=>'<tr><th>'+label+'</th>'+ids.map(i=>'<td>'+render(data[i],i)+'</td>').join('')+'</tr>'
+  const keys=[...new Set(ids.flatMap(i=>data[i].specs.filter(([k,v])=>v&&k.length<150).map(([k])=>k)))]
+  $('main').innerHTML='<h1>Сравнение<sup>'+ids.length+' / 4</sup></h1><p>Добавляйте материалы из каталога. Прочерк означает, что в данных нет строки с таким названием.</p>'+(ids.length?
+    '<div class="overflow box"><table class="compare"><thead>'+row('Материал',(d,i)=>btn(esc(d.name),'openItem('+i+')','inline')+btn('Убрать','flipCompare('+i+')','remove'))+'</thead><tbody>'+
+    row('Назначение',d=>esc(d.summary||d.description))+row('Фасовка',d=>esc(d.pack||'—'))+
+    row('Данные',(d,i)=>btn('Применение','openItem('+i+',1)','inline')+' '+btn('Документы','openItem('+i+',3)','inline'))+
+    keys.map(k=>row(esc(k),d=>esc(d.specs.find(([key])=>key===k)?.[1]||'—'))).join('')+'</tbody></table></div><p class="hint">Сноски, варианты применения и полные инструкции смотрите в каждом исходном документе.</p>':'')+btn('Выбрать материалы','start()','tagbtn')
+}
+function services(){
+  const cards=[
+    ['Подбор','Сопоставить варианты, проверить область применения и перейти к документации.',btn('Сравнение · '+selected.size,"go('compare')",'tagbtn')+btn('Документы',"go('files')",'tagbtn')],
+    ['Расход и покупка','Для 67 позиций ссылка в карточке передаёт идентификатор товара калькулятору. По наличию обратитесь в точку продаж.',link('Калькулятор',root+'calc/','tagbtn')+link('Где купить',root+'buying/','tagbtn')],
+    ['Для дилера','Действующий партнёр входит через сервис Bergauf. Заявки новых дистрибьюторов принимают отдельно.',link('Вход в кабинет','https://lk.bergauf.ru/','tagbtn')+link('Пример заявки','../prototype/?dealer=1','tagbtn')],
+    ['Проектирование и обучение','Материалы для проектировщиков, технологов и мастеров.',link('BIM-модели',root+'bim-modeli/','tagbtn')+link('Академия','https://academy-bergauf.ru/','tagbtn')+link('Видео и пособия',root+'product/','tagbtn')],
+    ['Другие направления','Продукты с отдельными страницами и контактами.',link('Строительный песок',root+'catalog/pesok/','tagbtn')+link('Защита бетона','http://bt.bergauf.ru/catalog/','tagbtn')],
+    ['Связь с Bergauf','Техническая поддержка, отдел продаж, региональные представительства и заводы.',link('Контакты',root+'contacts/','tagbtn')+link('О компании',root+'about/','tagbtn')+link('Новости',root+'news/','tagbtn')]
+  ]
+  $('main').innerHTML='<h1>Сервисы</h1><div class="servicegrid">'+cards.map(([h,t,actions])=>'<div class="box"><h2>'+h+'</h2><p>'+t+'</p>'+actions+'</div>').join('')+'</div>'
+}
+function rail(labels,index,action) {
+  $('rail').innerHTML=labels.map((l,i)=>btn(esc(l),'('+action+')('+i+')',index===i?'active':'')).join('')
+  centerRail()
+}
+function centerRail(){
+  const a=$('rail').querySelector('.active')
+  if(a)$('rail').scrollLeft=a.offsetLeft-$('rail').clientWidth*0.5+a.clientWidth*0.5
+}
+function draw(y=0) {
+  closePanel()
+  const {view,cat,query,calc,only}=state
+  $('rail').innerHTML=''
+  $('core').innerHTML=''
+
+  if(view==='catalog'){
+    rail(['Все',...cats],cats.indexOf(cat)+1,'n=>category(n-1)')
+    $('core').innerHTML=(state.depth?backBtn():'')+menuBtn()+searchBox('Найти материал')+btn('Фильтры'+(calc||only?' •':''),"toggle('filter')")+
+      (selected.size?btn('Сравнить · '+selected.size,"go('compare')",'cta'):btn('Документы',"go('files',{query:state.query})",'cta'))
+    results()
+  }
+  if(view==='item')product()
+  if(view==='files'){
+    $('core').innerHTML=backBtn()+searchBox('Товар, завод, документ')+btn('Каталог','start()','cta')
+    documents()
+  }
+  if(view==='services'||view==='compare'){
+    $('core').innerHTML=backBtn()+menuBtn()+btn('Каталог','start()','cta')+btn('Документы',"go('files')")
+    if(view==='services')services()
+    else compare()
+  }
+  $('core').scrollLeft=0
+  window.scrollTo(0,y)
+
+  remember()
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('reply').open){
+    if(menu)closePanel()
+    else if(e.target.type==='search'&&state.query)return
+    else if(state.depth)back()
+  }
+})
+document.addEventListener('click',e=>{if(menu&&!e.target.closest('#dock'))closePanel()})
+draw()
+function reply(n){
+  const f=files[n], d=data[f.id]
+  const intro=d?['Bergauf '+d.name,d.summary||d.description] : ['Bergauf']
+  $('message').value=[...intro,'',f.label,f.url,'','Источник',d?d.url:root+'product/'].join('\n')
+  $('copy').textContent='Скопировать текст'
+  $('reply').showModal()
+}
+async function copyText(node,b){
+  const text=node.value||node.innerText
+  try {
+    await navigator.clipboard.writeText(text)
+    b.textContent='Скопировано'
+  }catch{
+    if(node.tagName==='TEXTAREA')node.select()
+    else {
+      const range=document.createRange()
+      range.selectNodeContents(node)
+      const selection=window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+    }
+    b.textContent='Текст выделен. Нажмите ⌘C или Ctrl+C'
+  }
+}
+
+</script>
+</body></html>
